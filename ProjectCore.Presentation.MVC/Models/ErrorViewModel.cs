@@ -1,4 +1,4 @@
-namespace ProjectCore.Presentation.MVC.Models
+namespace Trello.Presentation.MVC.Models
 {
     public class ErrorViewModel
     {

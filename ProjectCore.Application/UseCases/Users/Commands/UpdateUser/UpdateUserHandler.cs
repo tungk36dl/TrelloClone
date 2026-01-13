@@ -1,15 +1,15 @@
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.UserRepository;
-using ProjectCore.Domain.ValueObjects.User;
+using Trello.Application.Interfaces;
+using Trello.Domain.Entities;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.UserRepository;
+using Trello.Domain.ValueObjects.User;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Users.Commands.UpdateUser
+namespace Trello.Application.UseCases.Users.Commands.UpdateUser
 {
     public sealed class UpdateUserHandler
     {

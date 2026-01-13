@@ -1,6 +1,6 @@
-﻿using ProjectCore.Application.Common.Security;
+﻿using Trello.Application.Common.Security;
 
-namespace ProjectCore.Infrastructure.Security
+namespace Trello.Infrastructure.Security
 {
 
     public sealed class BCryptPasswordHasher : IPasswordHasher

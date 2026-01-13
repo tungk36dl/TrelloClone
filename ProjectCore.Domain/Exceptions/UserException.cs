@@ -1,4 +1,4 @@
-﻿namespace ProjectCore.Domain.Exceptions;
+﻿namespace Trello.Domain.Exceptions;
 
 public abstract class UserDomainException : DomainException
 {

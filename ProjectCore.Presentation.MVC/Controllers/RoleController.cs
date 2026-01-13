@@ -1,16 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
-using ProjectCore.Application.UseCases.Roles.Commands.CreateRole;
-using ProjectCore.Application.UseCases.Roles.Commands.DeleteRole;
-using ProjectCore.Application.UseCases.Roles.Commands.UpdateRole;
-using ProjectCore.Application.UseCases.Roles.Queries.GetAllRoles;
-using ProjectCore.Application.UseCases.Roles.Queries.GetDataRoles;
-using ProjectCore.Application.UseCases.Roles.Queries.GetRoleById;
-using ProjectCore.Application.UseCases.Permissions.Queries.GetAllPermissions;
-using ProjectCore.Domain.Interfaces.RoleRepository;
-using ProjectCore.Presentation.MVC.Authorization;
-using ProjectCore.Presentation.MVC.Models.Roles;
+using Trello.Application.UseCases.Roles.Commands.CreateRole;
+using Trello.Application.UseCases.Roles.Commands.DeleteRole;
+using Trello.Application.UseCases.Roles.Commands.UpdateRole;
+using Trello.Application.UseCases.Roles.Queries.GetAllRoles;
+using Trello.Application.UseCases.Roles.Queries.GetDataRoles;
+using Trello.Application.UseCases.Roles.Queries.GetRoleById;
+using Trello.Application.UseCases.Permissions.Queries.GetAllPermissions;
+using Trello.Domain.Interfaces.RoleRepository;
+using Trello.Presentation.MVC.Authorization;
+using Trello.Presentation.MVC.Models.Roles;
 
-namespace ProjectCore.Presentation.MVC.Controllers
+namespace Trello.Presentation.MVC.Controllers
 {
     /// <summary>
     /// Controller quản lý roles

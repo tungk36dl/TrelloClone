@@ -1,7 +1,7 @@
-﻿using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.ValueObjects.Permission;
+﻿using Trello.Domain.Entities;
+using Trello.Domain.ValueObjects.Permission;
 
-namespace ProjectCore.Domain.Entities;
+namespace Trello.Domain.Entities;
 public class Permission : DomainEntity<Guid>
 {
     public PermissionCode Code { get; private set; }   // Ví dụ: USER_CREATE

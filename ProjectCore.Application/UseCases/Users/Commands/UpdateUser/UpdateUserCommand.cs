@@ -1,12 +1,12 @@
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.ValueObjects.User;
+using Trello.Domain.Entities;
+using Trello.Domain.ValueObjects.User;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Users.Commands.UpdateUser
+namespace Trello.Application.UseCases.Users.Commands.UpdateUser
 {
     public sealed class UpdateUserCommand
     {

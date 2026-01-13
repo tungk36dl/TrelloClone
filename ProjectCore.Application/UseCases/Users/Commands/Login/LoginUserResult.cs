@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Users.Commands.Login
+namespace Trello.Application.UseCases.Users.Commands.Login
 {
     public sealed class LoginUserResult
     {

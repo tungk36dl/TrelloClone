@@ -1,17 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
-using ProjectCore.Application.Common.Security;
-using ProjectCore.Application.UseCases.Users.Commands.CreateUser;
-using ProjectCore.Application.UseCases.Users.Commands.DeleteUser;
-using ProjectCore.Application.UseCases.Users.Commands.UpdateUser;
-using ProjectCore.Application.UseCases.Users.Queries.GetAllUsers;
-using ProjectCore.Application.UseCases.Users.Queries.GetDataUsers;
-using ProjectCore.Application.UseCases.Roles.Queries.GetAllRoles;
-using ProjectCore.Application.UseCases.Users.Queries.GetUserById;
-using ProjectCore.Domain.Interfaces.UserRepository;
-using ProjectCore.Presentation.MVC.Authorization;
-using ProjectCore.Presentation.MVC.Models.Users;
+using Trello.Application.Common.Security;
+using Trello.Application.UseCases.Users.Commands.CreateUser;
+using Trello.Application.UseCases.Users.Commands.DeleteUser;
+using Trello.Application.UseCases.Users.Commands.UpdateUser;
+using Trello.Application.UseCases.Users.Queries.GetAllUsers;
+using Trello.Application.UseCases.Users.Queries.GetDataUsers;
+using Trello.Application.UseCases.Roles.Queries.GetAllRoles;
+using Trello.Application.UseCases.Users.Queries.GetUserById;
+using Trello.Domain.Interfaces.UserRepository;
+using Trello.Presentation.MVC.Authorization;
+using Trello.Presentation.MVC.Models.Users;
 
-namespace ProjectCore.Presentation.MVC.Controllers
+namespace Trello.Presentation.MVC.Controllers
 {
     /// <summary>
     /// Controller quản lý users

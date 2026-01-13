@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.ValueObjects.User
+namespace Trello.Domain.ValueObjects.User
 {
     public sealed record FullName
     {

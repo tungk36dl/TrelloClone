@@ -1,17 +1,17 @@
 using Microsoft.Extensions.Logging;
-using ProjectCore.Application.Common.Configuration;
-using ProjectCore.Application.Common.Security;
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Application.UseCases.Permissions.Scan;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Interfaces.PermissionRepository;
-using ProjectCore.Domain.Interfaces.RoleRepository;
-using ProjectCore.Domain.Interfaces.UserRepository;
-using ProjectCore.Domain.ValueObjects.Role;
-using ProjectCore.Domain.ValueObjects.User;
+using Trello.Application.Common.Configuration;
+using Trello.Application.Common.Security;
+using Trello.Application.Interfaces;
+using Trello.Application.UseCases.Permissions.Scan;
+using Trello.Domain.Entities;
+using Trello.Domain.Interfaces.PermissionRepository;
+using Trello.Domain.Interfaces.RoleRepository;
+using Trello.Domain.Interfaces.UserRepository;
+using Trello.Domain.ValueObjects.Role;
+using Trello.Domain.ValueObjects.User;
 
 
-namespace ProjectCore.Application.UseCases.SeedData;
+namespace Trello.Application.UseCases.SeedData;
 public sealed class SeedDataHandler
 {
     private readonly ILogger<SeedDataHandler> _logger;

@@ -1,8 +1,8 @@
 ﻿using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
-using ProjectCore.Application.UseCases.Permissions.Scan;
+using Trello.Application.UseCases.Permissions.Scan;
 
-namespace ProjectCore.Presentation.MVC.Permissions
+namespace Trello.Presentation.MVC.Permissions
 {
     public sealed class MvcPermissionScanner : IPermissionScanner
     {

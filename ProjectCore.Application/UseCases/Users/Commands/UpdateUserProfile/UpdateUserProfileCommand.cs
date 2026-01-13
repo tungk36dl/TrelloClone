@@ -1,6 +1,6 @@
-﻿using ProjectCore.Domain.ValueObjects.User;
+﻿using Trello.Domain.ValueObjects.User;
 
-namespace ProjectCore.Application.UseCases.Users.Commands.UpdateUserProfile;
+namespace Trello.Application.UseCases.Users.Commands.UpdateUserProfile;
 
 public sealed class UpdateUserProfileCommand
 {

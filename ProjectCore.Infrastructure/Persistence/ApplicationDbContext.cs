@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProjectCore.Domain.Entities;
+using Trello.Domain.Entities;
 
 
-namespace ProjectCore.Infrastructure.Persistence
+namespace Trello.Infrastructure.Persistence
 {
     public class ApplicationDbContext : DbContext
     {

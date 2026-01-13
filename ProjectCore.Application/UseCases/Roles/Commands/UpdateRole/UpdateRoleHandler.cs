@@ -1,13 +1,13 @@
-﻿using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.RoleRepository;
+﻿using Trello.Application.Interfaces;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.RoleRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Roles.Commands.UpdateRole
+namespace Trello.Application.UseCases.Roles.Commands.UpdateRole
 {
     public class UpdateRoleHandler
     {

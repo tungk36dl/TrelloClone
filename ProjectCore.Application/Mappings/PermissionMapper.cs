@@ -1,7 +1,7 @@
-using ProjectCore.Application.Dtos.Permissions;
-using ProjectCore.Domain.Entities;
+using Trello.Application.Dtos.Permissions;
+using Trello.Domain.Entities;
 
-namespace ProjectCore.Application.Mappings
+namespace Trello.Application.Mappings
 {
     public static class PermissionMapper
     {

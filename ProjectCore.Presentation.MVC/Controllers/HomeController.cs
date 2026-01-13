@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using ProjectCore.Presentation.MVC.Models;
+using Trello.Presentation.MVC.Models;
 using System.Diagnostics;
 
-namespace ProjectCore.Presentation.MVC.Controllers
+namespace Trello.Presentation.MVC.Controllers
 {
     public class HomeController : Controller
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.Dtos.Roles
+namespace Trello.Application.Dtos.Roles
 {
     public sealed class RoleDto : DomainDto
     {

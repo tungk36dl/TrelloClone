@@ -1,4 +1,4 @@
-﻿namespace ProjectCore.Domain
+﻿namespace Trello.Domain
 {
     public class Class1
     {

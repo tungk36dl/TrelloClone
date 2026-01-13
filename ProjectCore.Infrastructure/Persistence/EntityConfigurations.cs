@@ -1,14 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Enums;
+using Trello.Domain.Entities;
+using Trello.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Infrastructure.Persistence;
+namespace Trello.Infrastructure.Persistence;
 
 public abstract class BaseEntityConfiguration<TEntity, TKey>
     : IEntityTypeConfiguration<TEntity>

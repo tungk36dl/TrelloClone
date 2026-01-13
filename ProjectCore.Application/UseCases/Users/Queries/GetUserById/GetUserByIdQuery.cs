@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Users.Queries.GetUserById
+namespace Trello.Application.UseCases.Users.Queries.GetUserById
 {
     public class GetUserByIdQuery
     {

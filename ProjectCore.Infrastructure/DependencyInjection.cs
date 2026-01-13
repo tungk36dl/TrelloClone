@@ -2,18 +2,18 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using ProjectCore.Application.Common.Configuration;
-using ProjectCore.Application.Common.Security;
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.Interfaces.PermissionRepository;
-using ProjectCore.Domain.Interfaces.UserRepository;
-using ProjectCore.Domain.Interfaces.RoleRepository;
-using ProjectCore.Infrastructure.Configuration;
-using ProjectCore.Infrastructure.Persistence;
-using ProjectCore.Infrastructure.Repositories;
-using ProjectCore.Infrastructure.Security;
+using Trello.Application.Common.Configuration;
+using Trello.Application.Common.Security;
+using Trello.Application.Interfaces;
+using Trello.Domain.Interfaces.PermissionRepository;
+using Trello.Domain.Interfaces.UserRepository;
+using Trello.Domain.Interfaces.RoleRepository;
+using Trello.Infrastructure.Configuration;
+using Trello.Infrastructure.Persistence;
+using Trello.Infrastructure.Repositories;
+using Trello.Infrastructure.Security;
 
-namespace ProjectCore.Infrastructure
+namespace Trello.Infrastructure
 {
     public static class DependencyInjection
     {
@@ -24,7 +24,7 @@ namespace ProjectCore.Infrastructure
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
                     configuration.GetConnectionString("DefaultConnection"),
-                    b => b.MigrationsAssembly("ProjectCore.Infrastructure")
+                    b => b.MigrationsAssembly("Trello.Infrastructure")
                     ));
 
             services.AddScoped<IUserRepository, UserRepository>();

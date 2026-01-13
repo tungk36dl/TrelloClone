@@ -1,4 +1,4 @@
-﻿namespace ProjectCore.Presentation.MVC.Models.Users
+﻿namespace Trello.Presentation.MVC.Models.Users
 {
     public class UserQueryViewModel
     {

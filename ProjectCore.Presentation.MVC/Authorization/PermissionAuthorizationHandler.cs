@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.ValueObjects.Permission;
+using Trello.Application.Interfaces;
+using Trello.Domain.ValueObjects.Permission;
 using System.Security.Claims;
 
-namespace ProjectCore.Presentation.MVC.Authorization
+namespace Trello.Presentation.MVC.Authorization
 {
     /// <summary>
     /// Handler kiểm tra quyền truy cập:

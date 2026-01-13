@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Users.Commands.CreateUser
+namespace Trello.Application.UseCases.Users.Commands.CreateUser
 {
     public sealed class CreateUserCommand
     {

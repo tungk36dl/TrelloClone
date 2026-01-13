@@ -1,8 +1,8 @@
-﻿using ProjectCore.Application.Common.Security;
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Application.UseCases.Users.Commands.Login;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.UserRepository;
+﻿using Trello.Application.Common.Security;
+using Trello.Application.Interfaces;
+using Trello.Application.UseCases.Users.Commands.Login;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.UserRepository;
 
 public sealed class LoginUserHandler
 {

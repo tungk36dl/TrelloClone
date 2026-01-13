@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.ValueObjects.Permission;
-using ProjectCore.Infrastructure.Persistence;
+using Trello.Application.Interfaces;
+using Trello.Domain.ValueObjects.Permission;
+using Trello.Infrastructure.Persistence;
 
-namespace ProjectCore.Infrastructure.Repositories
+namespace Trello.Infrastructure.Repositories
 {
     public sealed class PermissionQueryRepository : IPermissionQueryRepository
     {

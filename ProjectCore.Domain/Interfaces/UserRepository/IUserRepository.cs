@@ -1,7 +1,7 @@
-﻿using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.ValueObjects.User;
+﻿using Trello.Domain.Entities;
+using Trello.Domain.ValueObjects.User;
 
-namespace ProjectCore.Domain.Interfaces.UserRepository;
+namespace Trello.Domain.Interfaces.UserRepository;
 
 public interface IUserRepository
 {

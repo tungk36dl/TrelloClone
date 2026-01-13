@@ -1,8 +1,8 @@
-using ProjectCore.Application.Dtos.Permissions;
-using ProjectCore.Application.Mappings;
-using ProjectCore.Domain.Interfaces.PermissionRepository;
+using Trello.Application.Dtos.Permissions;
+using Trello.Application.Mappings;
+using Trello.Domain.Interfaces.PermissionRepository;
 
-namespace ProjectCore.Application.UseCases.Permissions.Queries.GetAllPermissions
+namespace Trello.Application.UseCases.Permissions.Queries.GetAllPermissions
 {
     public class GetAllPermissionsHandler
     {

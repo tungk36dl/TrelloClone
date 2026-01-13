@@ -1,15 +1,15 @@
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.RoleRepository;
-using ProjectCore.Domain.ValueObjects.Role;
+using Trello.Application.Interfaces;
+using Trello.Domain.Entities;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.RoleRepository;
+using Trello.Domain.ValueObjects.Role;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Roles.Commands.CreateRole
+namespace Trello.Application.UseCases.Roles.Commands.CreateRole
 {
     public class CreateRoleHandler
     {

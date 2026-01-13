@@ -1,9 +1,9 @@
-﻿using ProjectCore.Application.Common.Models;
-using ProjectCore.Application.Dtos.Roles;
-using ProjectCore.Application.Mappings;
-using ProjectCore.Domain.Interfaces.RoleRepository;
+﻿using Trello.Application.Common.Models;
+using Trello.Application.Dtos.Roles;
+using Trello.Application.Mappings;
+using Trello.Domain.Interfaces.RoleRepository;
 
-namespace ProjectCore.Application.UseCases.Roles.Queries.GetDataRoles
+namespace Trello.Application.UseCases.Roles.Queries.GetDataRoles
 {
     public class GetDataRolesHandler
     {

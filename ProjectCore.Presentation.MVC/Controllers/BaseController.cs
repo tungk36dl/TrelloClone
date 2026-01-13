@@ -2,7 +2,7 @@
 using System.Security.Claims;
 
 
-namespace ProjectCore.Presentation.MVC.Controllers
+namespace Trello.Presentation.MVC.Controllers
 {
 
     public abstract class BaseController : Controller

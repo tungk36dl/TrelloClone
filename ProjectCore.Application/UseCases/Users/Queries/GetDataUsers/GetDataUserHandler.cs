@@ -1,15 +1,15 @@
-﻿using ProjectCore.Application.Dtos.Users;
-using ProjectCore.Application.Common.Models;
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Application.Mappings;
-using ProjectCore.Domain.Interfaces.UserRepository;
+﻿using Trello.Application.Dtos.Users;
+using Trello.Application.Common.Models;
+using Trello.Application.Interfaces;
+using Trello.Application.Mappings;
+using Trello.Domain.Interfaces.UserRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Users.Queries.GetDataUsers
+namespace Trello.Application.UseCases.Users.Queries.GetDataUsers
 {
     public class GetDataUserHandler
     {

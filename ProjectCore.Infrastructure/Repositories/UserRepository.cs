@@ -1,16 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Interfaces;
-using ProjectCore.Domain.Interfaces.UserRepository;
-using ProjectCore.Domain.ValueObjects.User;
-using ProjectCore.Infrastructure.Persistence;
+using Trello.Domain.Entities;
+using Trello.Domain.Interfaces;
+using Trello.Domain.Interfaces.UserRepository;
+using Trello.Domain.ValueObjects.User;
+using Trello.Infrastructure.Persistence;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Infrastructure.Repositories
+namespace Trello.Infrastructure.Repositories
 {
     public sealed class UserRepository : IUserRepository
     {

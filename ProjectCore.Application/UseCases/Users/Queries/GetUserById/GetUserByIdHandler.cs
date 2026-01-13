@@ -1,9 +1,9 @@
-﻿using ProjectCore.Application.Dtos.Users;
-using ProjectCore.Application.Mappings;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.UserRepository;
+﻿using Trello.Application.Dtos.Users;
+using Trello.Application.Mappings;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.UserRepository;
 
-namespace ProjectCore.Application.UseCases.Users.Queries.GetUserById
+namespace Trello.Application.UseCases.Users.Queries.GetUserById
 {
     public class GetUserByIdHandler
     {

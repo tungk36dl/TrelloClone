@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.ValueObjects.User
+namespace Trello.Domain.ValueObjects.User
 {
     public sealed record PhoneNumber
     {

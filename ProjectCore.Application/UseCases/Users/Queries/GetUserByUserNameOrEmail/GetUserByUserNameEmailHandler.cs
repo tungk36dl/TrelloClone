@@ -1,8 +1,8 @@
-﻿using ProjectCore.Application.Dtos.Users;
-using ProjectCore.Application.Mappings;
-using ProjectCore.Domain.Interfaces.UserRepository;
+﻿using Trello.Application.Dtos.Users;
+using Trello.Application.Mappings;
+using Trello.Domain.Interfaces.UserRepository;
 
-namespace ProjectCore.Application.UseCases.Users.Queries.GetUserByUserNameOrEmail
+namespace Trello.Application.UseCases.Users.Queries.GetUserByUserNameOrEmail
 {
     public class GetUserByUserNameEmailHandler
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.Interfaces
+namespace Trello.Domain.Interfaces
 {
     public abstract class SearchBase
     {

@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Interfaces;
-using ProjectCore.Domain.Interfaces.RoleRepository;
-using ProjectCore.Domain.ValueObjects.Role;
-using ProjectCore.Infrastructure.Persistence;
+using Trello.Domain.Entities;
+using Trello.Domain.Interfaces;
+using Trello.Domain.Interfaces.RoleRepository;
+using Trello.Domain.ValueObjects.Role;
+using Trello.Infrastructure.Persistence;
 
-namespace ProjectCore.Infrastructure.Repositories
+namespace Trello.Infrastructure.Repositories
 {
     public class RoleRepository : IRoleRepository
     {

@@ -2,13 +2,13 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ProjectCore.Application.UseCases.Users.Commands.Login;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Presentation.MVC.Authentication.Claims;
-using ProjectCore.Presentation.MVC.Models;
+using Trello.Application.UseCases.Users.Commands.Login;
+using Trello.Domain.Exceptions;
+using Trello.Presentation.MVC.Authentication.Claims;
+using Trello.Presentation.MVC.Models;
 using System;
 
-namespace ProjectCore.Presentation.MVC.Controllers
+namespace Trello.Presentation.MVC.Controllers
 {
     /// <summary>
     /// Controller xử lý đăng nhập/đăng xuất

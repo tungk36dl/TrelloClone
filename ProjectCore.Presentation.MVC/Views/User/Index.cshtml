@@ -1,4 +1,4 @@
-﻿@model ProjectCore.Application.Common.Models.PagedResult<ProjectCore.Application.Dtos.Users.UserDto>
+﻿@model Trello.Application.Common.Models.PagedResult<Trello.Application.Dtos.Users.UserDto>
 
 @{
     ViewData["Title"] = "User List";
@@ -12,7 +12,7 @@
     var fullName = ViewBag.FullName as string;
     var gender = ViewBag.Gender as string;
     var roleId = ViewBag.RoleId as Guid?;
-    var roles = ViewBag.Roles as IEnumerable<ProjectCore.Application.Dtos.Roles.RoleDto>;
+    var roles = ViewBag.Roles as IEnumerable<Trello.Application.Dtos.Roles.RoleDto>;
 }
 
 <h1>User List</h1>

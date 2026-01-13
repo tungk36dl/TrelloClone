@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.Interfaces
+namespace Trello.Application.Interfaces
 {
     public interface IUnitOfWork
     {

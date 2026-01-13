@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage;
-using ProjectCore.Application.Interfaces;
+using Trello.Application.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Infrastructure.Persistence
+namespace Trello.Infrastructure.Persistence
 {
     public class UnitOfWork : IUnitOfWork
     {

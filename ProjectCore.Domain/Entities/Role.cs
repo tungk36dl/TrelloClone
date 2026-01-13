@@ -1,7 +1,7 @@
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.ValueObjects.Role;
+using Trello.Domain.Entities;
+using Trello.Domain.ValueObjects.Role;
 
-namespace ProjectCore.Domain.Entities
+namespace Trello.Domain.Entities
 {
 
     public class Role : DomainEntity<Guid>

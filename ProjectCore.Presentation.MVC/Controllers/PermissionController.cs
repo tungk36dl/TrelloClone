@@ -1,10 +1,10 @@
-﻿using global::ProjectCore.Application.UseCases.Permissions.Scan;
+﻿using global::Trello.Application.UseCases.Permissions.Scan;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ProjectCore.Presentation.MVC.Authorization;
+using Trello.Presentation.MVC.Authorization;
 using System.Security.Claims;
 
-namespace ProjectCore.Presentation.MVC.Controllers
+namespace Trello.Presentation.MVC.Controllers
 {
     /// <summary>
     /// Controller quản lý permissions

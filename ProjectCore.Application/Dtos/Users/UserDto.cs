@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.Dtos.Users
+namespace Trello.Application.Dtos.Users
 {
     public sealed class UserDto : DomainDto
     {

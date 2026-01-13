@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.Dtos
+namespace Trello.Application.Dtos
 {
     public abstract class DomainDto
     {

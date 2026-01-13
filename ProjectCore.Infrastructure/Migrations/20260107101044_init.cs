@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace ProjectCore.Infrastructure.Migrations
+namespace Trello.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class init : Migration

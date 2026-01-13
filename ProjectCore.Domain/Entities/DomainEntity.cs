@@ -1,5 +1,5 @@
-﻿using ProjectCore.Domain.Enums;
-namespace ProjectCore.Domain.Entities;
+﻿using Trello.Domain.Enums;
+namespace Trello.Domain.Entities;
 
 public abstract class DomainEntity<TKey>
 {

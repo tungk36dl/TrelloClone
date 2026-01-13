@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 
-namespace ProjectCore.Presentation.MVC.Authorization
+namespace Trello.Presentation.MVC.Authorization
 {
     /// <summary>
     /// Requirement để kiểm tra quyền truy cập dựa trên PermissionCode

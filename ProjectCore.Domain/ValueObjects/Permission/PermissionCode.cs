@@ -1,4 +1,4 @@
-﻿namespace ProjectCore.Domain.ValueObjects.Permission
+﻿namespace Trello.Domain.ValueObjects.Permission
 {
     public sealed record PermissionCode
     {

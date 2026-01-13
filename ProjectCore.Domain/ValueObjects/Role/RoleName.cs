@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.ValueObjects.Role
+namespace Trello.Domain.ValueObjects.Role
 {
     public sealed record RoleName
     {

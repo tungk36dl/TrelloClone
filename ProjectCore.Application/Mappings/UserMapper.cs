@@ -1,12 +1,12 @@
-﻿using ProjectCore.Application.Dtos.Users;
-using ProjectCore.Domain.Entities;
+﻿using Trello.Application.Dtos.Users;
+using Trello.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.Mappings
+namespace Trello.Application.Mappings
 {
     public static class UserMapper
     {

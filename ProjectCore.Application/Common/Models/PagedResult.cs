@@ -1,4 +1,4 @@
-namespace ProjectCore.Application.Common.Models
+namespace Trello.Application.Common.Models
 {
     public class PagedResult<T>
     {

@@ -1,4 +1,4 @@
-﻿namespace ProjectCore.Presentation.MVC.Permissions
+﻿namespace Trello.Presentation.MVC.Permissions
 {
     [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
     public sealed class PermissionAttribute : Attribute

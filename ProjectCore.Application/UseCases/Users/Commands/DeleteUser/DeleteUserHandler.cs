@@ -1,13 +1,13 @@
-using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.UserRepository;
+using Trello.Application.Interfaces;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.UserRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Users.Commands.DeleteUser
+namespace Trello.Application.UseCases.Users.Commands.DeleteUser
 {
     public sealed class DeleteUserHandler
     {

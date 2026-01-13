@@ -1,4 +1,4 @@
-﻿namespace ProjectCore.Application
+﻿namespace Trello.Application
 {
     public class Class1
     {

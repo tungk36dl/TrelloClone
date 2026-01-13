@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ProjectCore.Domain\ProjectCore.Domain.csproj" />
+    <ProjectReference Include="..\ProjectCore.Domain\Trello.Domain.csproj" />
   </ItemGroup>
 
 </Project>

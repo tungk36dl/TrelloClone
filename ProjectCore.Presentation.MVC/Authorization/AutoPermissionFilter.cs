@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace ProjectCore.Presentation.MVC.Authorization
+namespace Trello.Presentation.MVC.Authorization
 {
     /// <summary>
     /// Filter tự động kiểm tra permission dựa trên tên Controller và Action

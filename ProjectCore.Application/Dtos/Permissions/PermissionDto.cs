@@ -1,6 +1,6 @@
 using System;
 
-namespace ProjectCore.Application.Dtos.Permissions
+namespace Trello.Application.Dtos.Permissions
 {
     public sealed class PermissionDto
     {

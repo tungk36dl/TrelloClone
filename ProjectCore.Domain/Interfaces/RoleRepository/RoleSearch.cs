@@ -1,6 +1,6 @@
-﻿using ProjectCore.Domain.Interfaces;
+﻿using Trello.Domain.Interfaces;
 
-namespace ProjectCore.Domain.Interfaces.RoleRepository
+namespace Trello.Domain.Interfaces.RoleRepository
 {
     public class RoleSearch : SearchBase
     {

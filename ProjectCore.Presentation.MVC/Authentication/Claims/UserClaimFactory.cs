@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authentication.Cookies;
-using ProjectCore.Application.Dtos.Users;
-using ProjectCore.Domain.Entities;
+using Trello.Application.Dtos.Users;
+using Trello.Domain.Entities;
 using System.Security.Claims;
 
-namespace ProjectCore.Presentation.MVC.Authentication.Claims
+namespace Trello.Presentation.MVC.Authentication.Claims
 {
     public sealed class UserClaimsFactory : IUserClaimsFactory
     {

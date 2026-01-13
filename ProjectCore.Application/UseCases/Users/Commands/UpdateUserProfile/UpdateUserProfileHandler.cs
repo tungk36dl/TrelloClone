@@ -1,9 +1,9 @@
-﻿using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.UserRepository;
-using ProjectCore.Domain.ValueObjects.User;
+﻿using Trello.Application.Interfaces;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.UserRepository;
+using Trello.Domain.ValueObjects.User;
 
-namespace ProjectCore.Application.UseCases.Users.Commands.UpdateUserProfile
+namespace Trello.Application.UseCases.Users.Commands.UpdateUserProfile
 {
     public sealed class UpdateUserProfileHandler
     {

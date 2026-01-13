@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using ProjectCore.Infrastructure.Persistence;
+using Trello.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace ProjectCore.Infrastructure.Migrations
+namespace Trello.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20260107101044_init")]
@@ -25,7 +25,7 @@ namespace ProjectCore.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ProjectCore.Domain.Entities.User", b =>
+            modelBuilder.Entity("Trello.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -66,7 +66,7 @@ namespace ProjectCore.Infrastructure.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
-            modelBuilder.Entity("ProjectCore.Domain.Entities.UserRole", b =>
+            modelBuilder.Entity("Trello.Domain.Entities.UserRole", b =>
                 {
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
@@ -103,7 +103,7 @@ namespace ProjectCore.Infrastructure.Migrations
                     b.ToTable("UserRoles", (string)null);
                 });
 
-            modelBuilder.Entity("ProjectCore.Models.Entities.Permission", b =>
+            modelBuilder.Entity("Trello.Models.Entities.Permission", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -144,7 +144,7 @@ namespace ProjectCore.Infrastructure.Migrations
                     b.ToTable("Permissions");
                 });
 
-            modelBuilder.Entity("ProjectCore.Models.Entities.RolePermission", b =>
+            modelBuilder.Entity("Trello.Models.Entities.RolePermission", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -178,7 +178,7 @@ namespace ProjectCore.Infrastructure.Migrations
                     b.ToTable("RolePermissions");
                 });
 
-            modelBuilder.Entity("ProjectCore.Models.Role", b =>
+            modelBuilder.Entity("Trello.Models.Role", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -211,9 +211,9 @@ namespace ProjectCore.Infrastructure.Migrations
                     b.ToTable("Roles");
                 });
 
-            modelBuilder.Entity("ProjectCore.Domain.Entities.User", b =>
+            modelBuilder.Entity("Trello.Domain.Entities.User", b =>
                 {
-                    b.OwnsOne("ProjectCore.Domain.ValueObjects.User.Avatar", "Avatar", b1 =>
+                    b.OwnsOne("Trello.Domain.ValueObjects.User.Avatar", "Avatar", b1 =>
                         {
                             b1.Property<Guid>("UserId")
                                 .HasColumnType("uniqueidentifier");
@@ -232,7 +232,7 @@ namespace ProjectCore.Infrastructure.Migrations
                                 .HasForeignKey("UserId");
                         });
 
-                    b.OwnsOne("ProjectCore.Domain.ValueObjects.User.Email", "Email", b1 =>
+                    b.OwnsOne("Trello.Domain.ValueObjects.User.Email", "Email", b1 =>
                         {
                             b1.Property<Guid>("UserId")
                                 .HasColumnType("uniqueidentifier");
@@ -254,7 +254,7 @@ namespace ProjectCore.Infrastructure.Migrations
                                 .HasForeignKey("UserId");
                         });
 
-                    b.OwnsOne("ProjectCore.Domain.ValueObjects.User.FullName", "FullName", b1 =>
+                    b.OwnsOne("Trello.Domain.ValueObjects.User.FullName", "FullName", b1 =>
                         {
                             b1.Property<Guid>("UserId")
                                 .HasColumnType("uniqueidentifier");
@@ -273,7 +273,7 @@ namespace ProjectCore.Infrastructure.Migrations
                                 .HasForeignKey("UserId");
                         });
 
-                    b.OwnsOne("ProjectCore.Domain.ValueObjects.User.PhoneNumber", "PhoneNumber", b1 =>
+                    b.OwnsOne("Trello.Domain.ValueObjects.User.PhoneNumber", "PhoneNumber", b1 =>
                         {
                             b1.Property<Guid>("UserId")
                                 .HasColumnType("uniqueidentifier");
@@ -292,7 +292,7 @@ namespace ProjectCore.Infrastructure.Migrations
                                 .HasForeignKey("UserId");
                         });
 
-                    b.OwnsOne("ProjectCore.Domain.ValueObjects.User.UserName", "UserName", b1 =>
+                    b.OwnsOne("Trello.Domain.ValueObjects.User.UserName", "UserName", b1 =>
                         {
                             b1.Property<Guid>("UserId")
                                 .HasColumnType("uniqueidentifier");
@@ -324,30 +324,30 @@ namespace ProjectCore.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ProjectCore.Domain.Entities.UserRole", b =>
+            modelBuilder.Entity("Trello.Domain.Entities.UserRole", b =>
                 {
-                    b.HasOne("ProjectCore.Domain.Entities.User", null)
+                    b.HasOne("Trello.Domain.Entities.User", null)
                         .WithMany("UserRoles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ProjectCore.Models.Entities.RolePermission", b =>
+            modelBuilder.Entity("Trello.Models.Entities.RolePermission", b =>
                 {
-                    b.HasOne("ProjectCore.Models.Role", null)
+                    b.HasOne("Trello.Models.Role", null)
                         .WithMany("RolePermissions")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ProjectCore.Domain.Entities.User", b =>
+            modelBuilder.Entity("Trello.Domain.Entities.User", b =>
                 {
                     b.Navigation("UserRoles");
                 });
 
-            modelBuilder.Entity("ProjectCore.Models.Role", b =>
+            modelBuilder.Entity("Trello.Models.Role", b =>
                 {
                     b.Navigation("RolePermissions");
                 });

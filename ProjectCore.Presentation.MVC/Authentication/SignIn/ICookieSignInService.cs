@@ -1,7 +1,7 @@
-﻿using ProjectCore.Application.Dtos.Users;
-using ProjectCore.Domain.Entities;
+﻿using Trello.Application.Dtos.Users;
+using Trello.Domain.Entities;
 
-namespace ProjectCore.Presentation.MVC.Authentication.SignIn
+namespace Trello.Presentation.MVC.Authentication.SignIn
 {
     public interface ICookieSignInService
     {

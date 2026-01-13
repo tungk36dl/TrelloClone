@@ -1,9 +1,9 @@
-﻿using ProjectCore.Application.Dtos.Roles;
-using ProjectCore.Application.Mappings;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.Interfaces.RoleRepository;
+﻿using Trello.Application.Dtos.Roles;
+using Trello.Application.Mappings;
+using Trello.Domain.Exceptions;
+using Trello.Domain.Interfaces.RoleRepository;
 
-namespace ProjectCore.Application.UseCases.Roles.Queries.GetRoleById
+namespace Trello.Application.UseCases.Roles.Queries.GetRoleById
 {
     public class GetRoleByIdHandler
     {

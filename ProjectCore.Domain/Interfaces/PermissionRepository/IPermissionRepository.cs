@@ -1,6 +1,6 @@
-﻿using ProjectCore.Domain.Entities;
+﻿using Trello.Domain.Entities;
 
-namespace ProjectCore.Domain.Interfaces.PermissionRepository
+namespace Trello.Domain.Interfaces.PermissionRepository
 {
     public interface IPermissionRepository
     {

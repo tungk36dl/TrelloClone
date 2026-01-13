@@ -1,16 +1,16 @@
 using DotNetEnv;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
-using ProjectCore.Application;
-using ProjectCore.Application.Common.Security;
-using ProjectCore.Application.UseCases.Permissions.Scan;
-using ProjectCore.Application.UseCases.SeedData;
-using ProjectCore.Infrastructure;
-using ProjectCore.Infrastructure.Security;
-using ProjectCore.Presentation.MVC.Authentication.Claims;
-using ProjectCore.Presentation.MVC.Authentication.SignIn;
-using ProjectCore.Presentation.MVC.Authorization;
-using ProjectCore.Presentation.MVC.Permissions;
+using Trello.Application;
+using Trello.Application.Common.Security;
+using Trello.Application.UseCases.Permissions.Scan;
+using Trello.Application.UseCases.SeedData;
+using Trello.Infrastructure;
+using Trello.Infrastructure.Security;
+using Trello.Presentation.MVC.Authentication.Claims;
+using Trello.Presentation.MVC.Authentication.SignIn;
+using Trello.Presentation.MVC.Authorization;
+using Trello.Presentation.MVC.Permissions;
 
 // Load .env file nếu có
 Env.Load();
@@ -32,7 +32,7 @@ builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.Cookies.C
             ? CookieSecurePolicy.SameAsRequest
             : CookieSecurePolicy.Always;
         options.Cookie.SameSite = SameSiteMode.Lax;
-        options.Cookie.Name = ".ProjectCore.Auth";
+        options.Cookie.Name = ".Trello.Auth";
     });
 
 builder.Services.AddInfrastructure(builder.Configuration);

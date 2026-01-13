@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.Exceptions
+namespace Trello.Domain.Exceptions
 {
     public abstract class RoleException : DomainException
     {

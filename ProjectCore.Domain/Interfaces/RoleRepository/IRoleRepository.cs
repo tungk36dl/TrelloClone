@@ -1,7 +1,7 @@
-﻿using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.ValueObjects.Role;
+﻿using Trello.Domain.Entities;
+using Trello.Domain.ValueObjects.Role;
 
-namespace ProjectCore.Domain.Interfaces.RoleRepository
+namespace Trello.Domain.Interfaces.RoleRepository
 {
     public interface IRoleRepository
     {

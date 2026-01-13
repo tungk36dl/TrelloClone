@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.UseCases.Roles.Commands.CreateRole
+namespace Trello.Application.UseCases.Roles.Commands.CreateRole
 {
     public sealed class CreateRoleCommand
     {

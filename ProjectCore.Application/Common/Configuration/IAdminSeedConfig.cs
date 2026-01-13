@@ -1,4 +1,4 @@
-﻿namespace ProjectCore.Application.Common.Configuration
+﻿namespace Trello.Application.Common.Configuration
 {
     public interface IAdminSeedConfig
     {

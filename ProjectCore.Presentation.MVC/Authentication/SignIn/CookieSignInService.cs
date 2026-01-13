@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using ProjectCore.Application.Dtos.Users;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Presentation.MVC.Authentication.Claims;
+using Trello.Application.Dtos.Users;
+using Trello.Domain.Entities;
+using Trello.Presentation.MVC.Authentication.Claims;
 
-namespace ProjectCore.Presentation.MVC.Authentication.SignIn
+namespace Trello.Presentation.MVC.Authentication.SignIn
 {
     public sealed class CookieSignInService : ICookieSignInService
     {

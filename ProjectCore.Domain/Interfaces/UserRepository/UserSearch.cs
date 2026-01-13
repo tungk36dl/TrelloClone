@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.Interfaces.UserRepository
+namespace Trello.Domain.Interfaces.UserRepository
 {
     public class UserSearch : SearchBase
     {

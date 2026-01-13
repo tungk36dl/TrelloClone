@@ -1,8 +1,8 @@
-﻿using ProjectCore.Application.Interfaces;
-using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Interfaces.PermissionRepository;
+﻿using Trello.Application.Interfaces;
+using Trello.Domain.Entities;
+using Trello.Domain.Interfaces.PermissionRepository;
 
-namespace ProjectCore.Application.UseCases.Permissions.Scan
+namespace Trello.Application.UseCases.Permissions.Scan
 {
 
 

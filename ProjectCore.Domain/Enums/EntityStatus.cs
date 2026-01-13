@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.Enums
+namespace Trello.Domain.Enums
 {
     public enum EntityStatus
     {

@@ -1,22 +1,22 @@
 using Microsoft.Extensions.DependencyInjection;
-using ProjectCore.Application.UseCases.Users.Commands.CreateUser;
-using ProjectCore.Application.UseCases.Users.Commands.UpdateUserProfile;
-using ProjectCore.Application.UseCases.Users.Queries.GetUserById;
-using ProjectCore.Application.UseCases.Users.Queries.GetUserByUserNameOrEmail;
-using ProjectCore.Application.UseCases.Users.Queries.GetAllUsers;
-using ProjectCore.Application.UseCases.Users.Commands.UpdateUser;
-using ProjectCore.Application.UseCases.Users.Commands.DeleteUser;
-using ProjectCore.Application.UseCases.Users.Queries.GetDataUsers;
-using ProjectCore.Application.UseCases.Roles.Queries.GetAllRoles;
-using ProjectCore.Application.UseCases.Roles.Commands.CreateRole;
-using ProjectCore.Application.UseCases.Roles.Commands.UpdateRole;
-using ProjectCore.Application.UseCases.Roles.Commands.DeleteRole;
-using ProjectCore.Application.UseCases.Roles.Queries.GetRoleById;
-using ProjectCore.Application.UseCases.Roles.Queries.GetDataRoles;
-using ProjectCore.Application.UseCases.Permissions.Queries.GetAllPermissions;
-using ProjectCore.Application.UseCases.SeedData;
+using Trello.Application.UseCases.Users.Commands.CreateUser;
+using Trello.Application.UseCases.Users.Commands.UpdateUserProfile;
+using Trello.Application.UseCases.Users.Queries.GetUserById;
+using Trello.Application.UseCases.Users.Queries.GetUserByUserNameOrEmail;
+using Trello.Application.UseCases.Users.Queries.GetAllUsers;
+using Trello.Application.UseCases.Users.Commands.UpdateUser;
+using Trello.Application.UseCases.Users.Commands.DeleteUser;
+using Trello.Application.UseCases.Users.Queries.GetDataUsers;
+using Trello.Application.UseCases.Roles.Queries.GetAllRoles;
+using Trello.Application.UseCases.Roles.Commands.CreateRole;
+using Trello.Application.UseCases.Roles.Commands.UpdateRole;
+using Trello.Application.UseCases.Roles.Commands.DeleteRole;
+using Trello.Application.UseCases.Roles.Queries.GetRoleById;
+using Trello.Application.UseCases.Roles.Queries.GetDataRoles;
+using Trello.Application.UseCases.Permissions.Queries.GetAllPermissions;
+using Trello.Application.UseCases.SeedData;
 
-namespace ProjectCore.Application
+namespace Trello.Application
 {
     public static class DependencyInjection
     {

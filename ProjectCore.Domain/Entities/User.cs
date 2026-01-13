@@ -1,8 +1,8 @@
-﻿using ProjectCore.Domain.Entities;
-using ProjectCore.Domain.Exceptions;
-using ProjectCore.Domain.ValueObjects.User;
+﻿using Trello.Domain.Entities;
+using Trello.Domain.Exceptions;
+using Trello.Domain.ValueObjects.User;
 
-namespace ProjectCore.Domain.Entities;
+namespace Trello.Domain.Entities;
 
 public class User : DomainEntity<Guid>
 {

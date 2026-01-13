@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace ProjectCore.Presentation.MVC.Authorization
+namespace Trello.Presentation.MVC.Authorization
 {
     /// <summary>
     /// Attribute để đánh dấu action cần quyền cụ thể
@@ -42,6 +42,10 @@ namespace ProjectCore.Presentation.MVC.Authorization
             }
 
             // Sử dụng Authorization Service để kiểm tra permission
+            // IAuthorizationService là dịch vụ tích hợp sẵn của ASP.NET Core
+            // Nó sẽ gọi các AuthorizationHandler tương ứng
+            // Tạo một PermissionAuthorizationHandler kế thừa từ AuthorizationHandler<PermissionAuthorizationRequirement> 
+            // vả override phương thức HandleRequirementAsync để thực hiện logic kiểm tra permission
             // Service này sẽ gọi PermissionAuthorizationHandler
             // Handler sẽ: Lấy UserId từ Claims -> Query DB -> Check Permission
             var authorizationService = context.HttpContext.RequestServices

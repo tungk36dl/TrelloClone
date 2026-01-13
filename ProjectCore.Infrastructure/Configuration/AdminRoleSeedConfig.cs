@@ -1,6 +1,6 @@
-﻿using ProjectCore.Application.Common.Configuration;
+﻿using Trello.Application.Common.Configuration;
 
-namespace ProjectCore.Infrastructure.Configuration
+namespace Trello.Infrastructure.Configuration
 {
     public sealed class AdminRoleSeedConfig : IAdminRoleSeedConfig
     {

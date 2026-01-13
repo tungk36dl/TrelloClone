@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Application.Common.Security
+namespace Trello.Application.Common.Security
 {
 
     public interface IPasswordHasher

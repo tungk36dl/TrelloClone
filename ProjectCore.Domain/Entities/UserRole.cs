@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProjectCore.Domain.Entities;
+namespace Trello.Domain.Entities;
 
 public class UserRole : DomainEntity<Guid>
 {

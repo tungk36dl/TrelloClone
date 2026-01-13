@@ -1,4 +1,4 @@
-namespace ProjectCore.Presentation.MVC.Models.Roles
+namespace Trello.Presentation.MVC.Models.Roles
 {
     public class RoleQueryViewModel
     {

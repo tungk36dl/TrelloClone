@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ProjectCore.Application\ProjectCore.Application.csproj" />
-    <ProjectReference Include="..\ProjectCore.Domain\ProjectCore.Domain.csproj" />
+    <ProjectReference Include="..\ProjectCore.Application\Trello.Application.csproj" />
+    <ProjectReference Include="..\ProjectCore.Domain\Trello.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>

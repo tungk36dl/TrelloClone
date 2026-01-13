@@ -1,6 +1,6 @@
-﻿using ProjectCore.Domain.Entities;
+﻿using Trello.Domain.Entities;
 
-namespace ProjectCore.Domain.Entities
+namespace Trello.Domain.Entities
 {
     public class RolePermission : DomainEntity<Guid>
     {
