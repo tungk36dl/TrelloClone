@@ -7,10 +7,17 @@ using ProjectCore.Application.UseCases.Roles.Queries.GetDataRoles;
 using ProjectCore.Application.UseCases.Roles.Queries.GetRoleById;
 using ProjectCore.Application.UseCases.Permissions.Queries.GetAllPermissions;
 using ProjectCore.Domain.Interfaces.RoleRepository;
+using ProjectCore.Presentation.MVC.Authorization;
 using ProjectCore.Presentation.MVC.Models.Roles;
 
 namespace ProjectCore.Presentation.MVC.Controllers
 {
+    /// <summary>
+    /// Controller quản lý roles
+    /// Sử dụng PermissionAttribute để kiểm tra quyền theo luồng:
+    /// HTTP Request -> Cookie Auth -> Claims -> Authorization Filter -> Query DB (UserRole, RolePermission, Permission) -> Check Permission -> Allow/403
+    /// </summary>
+    [Permission("ROLE", "INDEX")]
     public class RoleController : BaseController
     {
         private readonly ILogger<RoleController> _logger;
@@ -59,7 +66,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             return View(result);
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: ROLE.CREATE
+        /// </summary>
         [HttpGet]
+        [Permission("ROLE", "CREATE")]
         public async Task<IActionResult> Create()
         {
             var permissions = await _getAllPermissionsHandler.Handle(CancellationToken.None);
@@ -67,7 +78,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             return View(new CreateRoleCommand());
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: ROLE.CREATE
+        /// </summary>
         [HttpPost]
+        [Permission("ROLE", "CREATE")]
         public async Task<IActionResult> Create(CreateRoleCommand command)
         {
             try
@@ -93,7 +108,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             }
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: ROLE.EDIT
+        /// </summary>
         [HttpGet]
+        [Permission("ROLE", "EDIT")]
         public async Task<IActionResult> Edit(Guid id)
         {
             var role = await _getRoleByIdHandler.Handle(
@@ -116,7 +135,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             return View(command);
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: ROLE.EDIT
+        /// </summary>
         [HttpPost]
+        [Permission("ROLE", "EDIT")]
         public async Task<IActionResult> Edit(UpdateRoleCommand command)
         {
             try
@@ -138,7 +161,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             }
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: ROLE.DELETE
+        /// </summary>
         [HttpPost]
+        [Permission("ROLE", "DELETE")]
         public async Task<IActionResult> Delete(Guid id)
         {
             try

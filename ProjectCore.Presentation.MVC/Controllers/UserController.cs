@@ -8,10 +8,17 @@ using ProjectCore.Application.UseCases.Users.Queries.GetDataUsers;
 using ProjectCore.Application.UseCases.Roles.Queries.GetAllRoles;
 using ProjectCore.Application.UseCases.Users.Queries.GetUserById;
 using ProjectCore.Domain.Interfaces.UserRepository;
+using ProjectCore.Presentation.MVC.Authorization;
 using ProjectCore.Presentation.MVC.Models.Users;
 
 namespace ProjectCore.Presentation.MVC.Controllers
 {
+    /// <summary>
+    /// Controller quản lý users
+    /// Sử dụng PermissionAttribute để kiểm tra quyền theo luồng:
+    /// HTTP Request -> Cookie Auth -> Claims -> Authorization Filter -> Query DB (UserRole, RolePermission, Permission) -> Check Permission -> Allow/403
+    /// </summary>
+    [Permission("USER", "INDEX")]
     public class UserController : BaseController
     {
         private readonly ILogger<UserController> _logger;
@@ -71,7 +78,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             return View(result);
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: USER.CREATE
+        /// </summary>
         [HttpGet]
+        [Permission("USER", "CREATE")]
         public async Task<IActionResult> Create()
         {
             var roles = await _getAllRolesHandler.Handle(CancellationToken.None);
@@ -79,7 +90,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             return View(new CreateUserCommand());
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: USER.CREATE
+        /// </summary>
         [HttpPost]
+        [Permission("USER", "CREATE")]
         public async Task<IActionResult> Create(CreateUserCommand command)
         {
             try
@@ -105,7 +120,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             }
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: USER.EDIT
+        /// </summary>
         [HttpGet]
+        [Permission("USER", "EDIT")]
         public async Task<IActionResult> Edit(Guid id)
         {
             var user = await _getUserByIdHandler.Handle(new GetUserByIdQuery { UserId = id }, CancellationToken.None);
@@ -129,7 +148,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             return View(command);
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: USER.EDIT
+        /// </summary>
         [HttpPost]
+        [Permission("USER", "EDIT")]
         public async Task<IActionResult> Edit(UpdateUserCommand command)
         {
              try
@@ -152,7 +175,11 @@ namespace ProjectCore.Presentation.MVC.Controllers
             }
         }
 
+        /// <summary>
+        /// Yêu cầu quyền: USER.DELETE
+        /// </summary>
         [HttpPost]
+        [Permission("USER", "DELETE")]
         public async Task<IActionResult> Delete(Guid id)
         {
              try

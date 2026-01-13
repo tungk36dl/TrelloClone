@@ -1,4 +1,5 @@
 using DotNetEnv;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using ProjectCore.Application;
 using ProjectCore.Application.Common.Security;
@@ -8,6 +9,7 @@ using ProjectCore.Infrastructure;
 using ProjectCore.Infrastructure.Security;
 using ProjectCore.Presentation.MVC.Authentication.Claims;
 using ProjectCore.Presentation.MVC.Authentication.SignIn;
+using ProjectCore.Presentation.MVC.Authorization;
 using ProjectCore.Presentation.MVC.Permissions;
 
 // Load .env file nếu có
@@ -26,8 +28,11 @@ builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.Cookies.C
         options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
         options.SlidingExpiration = true;
         options.Cookie.HttpOnly = true;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+            ? CookieSecurePolicy.SameAsRequest
+            : CookieSecurePolicy.Always;
         options.Cookie.SameSite = SameSiteMode.Lax;
+        options.Cookie.Name = ".ProjectCore.Auth";
     });
 
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -39,6 +44,17 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddScoped<IUserClaimsFactory, UserClaimsFactory>();
 builder.Services.AddScoped<ICookieSignInService, CookieSignInService>();
+
+// Đăng ký Authorization với Permission Handler
+builder.Services.AddAuthorization(options =>
+{
+    // Có thể đăng ký các policy cụ thể ở đây nếu cần
+    // Ví dụ: options.AddPolicy("PERMISSION_MANAGE", policy => 
+    //     policy.Requirements.Add(new PermissionAuthorizationRequirement("PERMISSION.MANAGE")));
+});
+
+// Đăng ký PermissionAuthorizationHandler
+builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
 var app = builder.Build();
 
