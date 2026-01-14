@@ -75,6 +75,18 @@ public class User : DomainEntity<Guid>
         MarkUpdated(updatedBy);
     }
 
+    public void UpdateAccount(
+        UserName userName,
+        Email email,
+        string passwordHash,
+        Guid updatedBy)
+    {
+        UserName = userName;
+        Email = email;
+        PasswordHash = passwordHash;
+        MarkUpdated(updatedBy);
+    }
+
     /// <summary>
     /// Thêm vai trò cho người dùng
     /// </summary>

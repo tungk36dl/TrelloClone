@@ -11,7 +11,7 @@ namespace Trello.Application.UseCases.Users.Commands.CreateUser
         // init
         public string UserName { get; init; }
         public string Email { get; init; }
-        public string PasswordHash { get; init; }
+        public string PasswordHash { get; set; }
         public Guid? CreatedBy { get; set; }
         public List<Guid> RoleIds { get; init; } = new();
     }

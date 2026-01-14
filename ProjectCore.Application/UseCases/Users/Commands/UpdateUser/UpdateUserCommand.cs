@@ -17,6 +17,7 @@ namespace Trello.Application.UseCases.Users.Commands.UpdateUser
         public DateOnly? DateOfBirth { get; init; }
         public string? Address { get; init; }
         public string? AvatarUrl { get; init; }
+        public List<Guid> RoleIds { get; init; } = new();
         
         public Guid UpdatedBy { get; set; }
     }

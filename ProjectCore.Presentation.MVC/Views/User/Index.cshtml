@@ -75,11 +75,9 @@
     </div>
 </div>
 
-<div class="mb-3 text-end">
-    <a asp-action="Create" class="btn btn-primary">Create New User</a>
-</div>
-
-<table class="table table-striped table-hover">
+<div class="card shadow-sm">
+    <div class="card-body">
+<table class="table table-hover align-middle">
     <thead class="table-light">
         <tr>
             <th>
@@ -92,7 +90,7 @@
                    asp-route-roleId="@roleId"
                    asp-route-sortBy="UserName" 
                    asp-route-sortDescending="@(sortBy == "UserName" && !sortDescending ? "true" : "false")" class="text-decoration-none text-dark">
-                   Username @if(sortBy == "UserName") { <span>@(sortDescending ? "▼" : "▲")</span> }
+                   Tên đăng nhập @if(sortBy == "UserName") { <span>@(sortDescending ? "▼" : "▲")</span> }
                 </a>
             </th>
             <th>
@@ -118,12 +116,12 @@
                    asp-route-roleId="@roleId"
                    asp-route-sortBy="FullName" 
                    asp-route-sortDescending="@(sortBy == "FullName" && !sortDescending ? "true" : "false")" class="text-decoration-none text-dark">
-                   Full Name @if(sortBy == "FullName") { <span>@(sortDescending ? "▼" : "▲")</span> }
+                   Họ tên @if(sortBy == "FullName") { <span>@(sortDescending ? "▼" : "▲")</span> }
                 </a>
             </th>
-            <th>Phone</th>
-            <th>Roles</th>
-            <th>Actions</th>
+            <th>Điện thoại</th>
+            <th>Vai trò</th>
+            <th width="120">Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -140,10 +138,26 @@
                          <span class="badge bg-secondary">@item.RoleIds.Count Roles</span>
                     </td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
-                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline" onsubmit="return confirm('Are you sure you want to delete this user?');">
-                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                        </form>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="actionDropdown_@item.Id" data-bs-toggle="dropdown" aria-expanded="false">
+                                Thao tác
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="actionDropdown_@item.Id">
+                                <li>
+                                    <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
+                                        <i class="bi bi-pencil"></i> Sửa
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa user này?');">
+                                        <button type="submit" class="dropdown-item text-danger" style="border:none; background:none; width:100%; text-align:left; padding:0.25rem 1rem;">
+                                            <i class="bi bi-trash"></i> Xóa
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     </td>
                 </tr>
             }
@@ -151,11 +165,17 @@
         else
         {
             <tr>
-                <td colspan="6" class="text-center">No users found</td>
+                <td colspan="6" class="text-center py-4">
+                    <div class="text-muted">
+                        <i class="bi bi-inbox"></i> Không tìm thấy người dùng nào
+                    </div>
+                </td>
             </tr>
         }
     </tbody>
 </table>
+    </div>
+</div>
 
 <!-- Pagination -->
 @if (Model != null && Model.TotalPages > 1)
@@ -206,3 +226,4 @@
         </ul>
     </nav>
 }
+</div>

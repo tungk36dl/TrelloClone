@@ -11,6 +11,7 @@ using Trello.Application.UseCases.Roles.Queries.GetAllRoles;
 using Trello.Application.UseCases.Roles.Commands.CreateRole;
 using Trello.Application.UseCases.Roles.Commands.UpdateRole;
 using Trello.Application.UseCases.Roles.Commands.DeleteRole;
+using Trello.Application.UseCases.Roles.Commands.AssignPermissionsToRole;
 using Trello.Application.UseCases.Roles.Queries.GetRoleById;
 using Trello.Application.UseCases.Roles.Queries.GetDataRoles;
 using Trello.Application.UseCases.Permissions.Queries.GetAllPermissions;
@@ -65,6 +66,7 @@ namespace Trello.Application
             services.AddScoped<CreateRoleHandler>();
             services.AddScoped<UpdateRoleHandler>();
             services.AddScoped<DeleteRoleHandler>();
+            services.AddScoped<AssignPermissionsToRoleHandler>();
 
             // Permission handlers
             services.AddScoped<GetAllPermissionsHandler>();

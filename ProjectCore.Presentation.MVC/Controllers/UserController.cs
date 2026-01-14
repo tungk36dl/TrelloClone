@@ -10,6 +10,7 @@ using Trello.Application.UseCases.Users.Queries.GetUserById;
 using Trello.Domain.Interfaces.UserRepository;
 using Trello.Presentation.MVC.Authorization;
 using Trello.Presentation.MVC.Models.Users;
+using Trello.Application.UseCases.Users.Commands.UpdateAccount;
 
 namespace Trello.Presentation.MVC.Controllers
 {
@@ -32,7 +33,7 @@ namespace Trello.Presentation.MVC.Controllers
         private readonly UpdateUserHandler _updateUserHandler;
         private readonly DeleteUserHandler _deleteUserHandler;
         private readonly GetUserByIdHandler _getUserByIdHandler;
-
+        private readonly UpdateAccountHandler _updateAccountHandler;
         public UserController(
             ILogger<UserController> logger,
             IPasswordHasher passwordHasher,
@@ -42,7 +43,8 @@ namespace Trello.Presentation.MVC.Controllers
             CreateUserHandler createUserHandler,
             UpdateUserHandler updateUserHandler,
             DeleteUserHandler deleteUserHandler,
-            GetUserByIdHandler getUserByIdHandler)
+            GetUserByIdHandler getUserByIdHandler,
+            UpdateAccountHandler updateAccountHandler)
         {
             _logger = logger;
             _passwordHasher = passwordHasher;
@@ -53,6 +55,8 @@ namespace Trello.Presentation.MVC.Controllers
             _updateUserHandler = updateUserHandler;
             _deleteUserHandler = deleteUserHandler;
             _getUserByIdHandler = getUserByIdHandler;
+            _updateAccountHandler = updateAccountHandler;
+
         }
 
         public async Task<IActionResult> Index(
@@ -107,6 +111,7 @@ namespace Trello.Presentation.MVC.Controllers
                     return View(command);
                 }
 
+                command.PasswordHash = _passwordHasher.Hash(command.PasswordHash);
                 command.CreatedBy = CurrentUserId.Value;
                 await _createUserHandler.Handle(command, CancellationToken.None);
                 return RedirectToAction(nameof(Index));
@@ -133,6 +138,9 @@ namespace Trello.Presentation.MVC.Controllers
                 return NotFound();
             }
             
+            var roles = await _getAllRolesHandler.Handle(CancellationToken.None);
+            ViewBag.Roles = roles;
+            
             // Map UserDto to UpdateUserCommand for the view
             var command = new UpdateUserCommand
             {
@@ -142,7 +150,8 @@ namespace Trello.Presentation.MVC.Controllers
                 Gender = user.Gender,
                 DateOfBirth = user.DateOfBirth,
                 Address = user.Address,
-                AvatarUrl = user.AvatarUrl
+                AvatarUrl = user.AvatarUrl,
+                RoleIds = user.RoleIds?.ToList() ?? new List<Guid>()
             };
 
             return View(command);
@@ -160,6 +169,8 @@ namespace Trello.Presentation.MVC.Controllers
                 if (!CurrentUserId.HasValue)
                 {
                     ModelState.AddModelError("", "Người dùng chưa đăng nhập");
+                    var roles = await _getAllRolesHandler.Handle(CancellationToken.None);
+                    ViewBag.Roles = roles;
                     return View(command);
                 }
 
@@ -171,6 +182,8 @@ namespace Trello.Presentation.MVC.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError("", ex.Message);
+                var roles = await _getAllRolesHandler.Handle(CancellationToken.None);
+                ViewBag.Roles = roles;
                 return View(command);
             }
         }
@@ -191,6 +204,26 @@ namespace Trello.Presentation.MVC.Controllers
                 _logger.LogError(ex, "Error deleting user");
             }
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateAccount(UpdateAccountCommand command)
+        {
+            try
+            {
+                if (!CurrentUserId.HasValue)
+                {
+                    return Unauthorized();
+                }
+                command.UpdatedBy = CurrentUserId.Value;
+                await _updateAccountHandler.Handle(command, CancellationToken.None);
+                return RedirectToAction("Profile", "Account");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating account");
+                return RedirectToAction("Profile", "Account");
+            }
         }
 
     }

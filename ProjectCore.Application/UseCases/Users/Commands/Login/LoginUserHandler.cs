@@ -46,4 +46,5 @@ public sealed class LoginUserHandler
             Permissions = permissions.Select(p => p.ToString()).ToList()
         };
     }
+
 }

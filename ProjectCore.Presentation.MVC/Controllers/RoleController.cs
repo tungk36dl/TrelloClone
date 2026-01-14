@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Trello.Application.UseCases.Roles.Commands.CreateRole;
 using Trello.Application.UseCases.Roles.Commands.DeleteRole;
 using Trello.Application.UseCases.Roles.Commands.UpdateRole;
+using Trello.Application.UseCases.Roles.Commands.AssignPermissionsToRole;
 using Trello.Application.UseCases.Roles.Queries.GetAllRoles;
 using Trello.Application.UseCases.Roles.Queries.GetDataRoles;
 using Trello.Application.UseCases.Roles.Queries.GetRoleById;
@@ -28,6 +29,7 @@ namespace Trello.Presentation.MVC.Controllers
         private readonly DeleteRoleHandler _deleteRoleHandler;
         private readonly GetRoleByIdHandler _getRoleByIdHandler;
         private readonly GetAllPermissionsHandler _getAllPermissionsHandler;
+        private readonly AssignPermissionsToRoleHandler _assignPermissionsToRoleHandler;
 
         public RoleController(
             ILogger<RoleController> logger,
@@ -37,7 +39,8 @@ namespace Trello.Presentation.MVC.Controllers
             UpdateRoleHandler updateRoleHandler,
             DeleteRoleHandler deleteRoleHandler,
             GetRoleByIdHandler getRoleByIdHandler,
-            GetAllPermissionsHandler getAllPermissionsHandler)
+            GetAllPermissionsHandler getAllPermissionsHandler,
+            AssignPermissionsToRoleHandler assignPermissionsToRoleHandler)
         {
             _logger = logger;
             _getAllRolesHandler = getAllRolesHandler;
@@ -47,6 +50,8 @@ namespace Trello.Presentation.MVC.Controllers
             _deleteRoleHandler = deleteRoleHandler;
             _getRoleByIdHandler = getRoleByIdHandler;
             _getAllPermissionsHandler = getAllPermissionsHandler;
+            _assignPermissionsToRoleHandler = assignPermissionsToRoleHandler;
+
         }
 
         public async Task<IActionResult> Index(
@@ -179,6 +184,73 @@ namespace Trello.Presentation.MVC.Controllers
                 _logger.LogError(ex, "Lỗi khi xóa role");
             }
             return RedirectToAction(nameof(Index));
+        }
+
+        /// <summary>
+        /// Yêu cầu quyền: ROLE.EDIT (hoặc có thể tạo permission mới như ROLE.ASSIGN_PERMISSIONS)
+        /// </summary>
+        [HttpGet]
+        [Permission("ROLE", "EDIT")]
+        public async Task<IActionResult> AssignPermissions(Guid id)
+        {
+            var role = await _getRoleByIdHandler.Handle(
+                new GetRoleByIdQuery { Id = id }, 
+                CancellationToken.None);
+            
+            if (role == null)
+            {
+                return NotFound();
+            }
+
+            var permissions = await _getAllPermissionsHandler.Handle(CancellationToken.None);
+            ViewBag.Permissions = permissions;
+            ViewBag.Role = role;
+
+            var command = new AssignPermissionsToRoleCommand
+            {
+                RoleId = role.Id,
+                PermissionIds = role.PermissionIds?.ToList() ?? new List<Guid>()
+            };
+
+            return View(command);
+        }
+
+        /// <summary>
+        /// Yêu cầu quyền: ROLE.EDIT
+        /// </summary>
+        [HttpPost]
+        [Permission("ROLE", "EDIT")]
+        public async Task<IActionResult> AssignPermissions(AssignPermissionsToRoleCommand command)
+        {
+            try
+            {
+                if (!CurrentUserId.HasValue)
+                {
+                    ModelState.AddModelError("", "Người dùng chưa đăng nhập");
+                    var role = await _getRoleByIdHandler.Handle(
+                        new GetRoleByIdQuery { Id = command.RoleId }, 
+                        CancellationToken.None);
+                    var permissions = await _getAllPermissionsHandler.Handle(CancellationToken.None);
+                    ViewBag.Permissions = permissions;
+                    ViewBag.Role = role;
+                    return View(command);
+                }
+
+                command.UpdatedBy = CurrentUserId.Value;
+                await _assignPermissionsToRoleHandler.Handle(command, CancellationToken.None);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+                var role = await _getRoleByIdHandler.Handle(
+                    new GetRoleByIdQuery { Id = command.RoleId }, 
+                    CancellationToken.None);
+                var permissions = await _getAllPermissionsHandler.Handle(CancellationToken.None);
+                ViewBag.Permissions = permissions;
+                ViewBag.Role = role;
+                return View(command);
+            }
         }
     }
 }

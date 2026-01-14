@@ -46,6 +46,12 @@ namespace Trello.Domain.Entities
             UpdatedBy = updatedBy;
         }
 
+        public void SetUpdate(Guid updatedBy)
+        {
+            UpdatedBy = updatedBy;
+            UpdatedDate = DateTime.UtcNow;
+        }
+
         public void AddPermission(Guid permissionId, Guid createdBy)
         {
             if (_permissions.Any(x => x.PermissionId == permissionId))
