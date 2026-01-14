@@ -1,8 +1,9 @@
+@using Trello.Application.Dtos.Roles
 @model Trello.Application.UseCases.Users.Commands.UpdateUser.UpdateUserCommand
 
 @{
     ViewData["Title"] = "Sửa người dùng";
-    var roles = ViewBag.Roles as IEnumerable<Trello.Application.Dtos.Roles.RoleDto> ?? new List<Trello.Application.Dtos.Roles.RoleDto>();
+    var roles = ViewBag.Roles as IEnumerable<RoleDto> ?? new List<RoleDto>();
 }
 
 <div class="container-fluid">

@@ -34,14 +34,19 @@ builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.Cookies.C
         {
             throw new InvalidOperationException("CookieAuth configuration section is missing.");
         }
+        // Cho phép truy cập các trang đăng nhập và truy cập bị từ chối mà không cần xác thực
+        // ĐỊnh nghĩa view điều hướng trong AccountController
         options.LoginPath = "/Account/Login";
         options.AccessDeniedPath = "/Account/AccessDenied";
         options.ExpireTimeSpan = TimeSpan.FromMinutes(cookieAuthConfig.Expire);
+        // SlidingExpiration là true để làm mới thời gian sống cookie khi người dùng hoạt động
         options.SlidingExpiration = true;
+        // HttpOnly và SecurePolicy để tăng cường bảo mật
         options.Cookie.HttpOnly = true;
         options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
             ? CookieSecurePolicy.SameAsRequest
             : CookieSecurePolicy.Always;
+        // SameSite là Lax để ngăn chặn một số cuộc tấn công CSRF
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.Cookie.Name = ".Trello.Auth";
     });
@@ -57,12 +62,12 @@ builder.Services.AddScoped<IUserClaimsFactory, UserClaimsFactory>();
 builder.Services.AddScoped<ICookieSignInService, CookieSignInService>();
 
 // Đăng ký Authorization với Permission Handler
-builder.Services.AddAuthorization(options =>
-{
-    // Có thể đăng ký các policy cụ thể ở đây nếu cần
-    // Ví dụ: options.AddPolicy("PERMISSION_MANAGE", policy => 
-    //     policy.Requirements.Add(new PermissionAuthorizationRequirement("PERMISSION.MANAGE")));
-});
+//builder.Services.AddAuthorization(options =>
+//{
+//    // Có thể đăng ký các policy cụ thể ở đây nếu cần
+//    // Ví dụ: options.AddPolicy("PERMISSION_MANAGE", policy => 
+//    //     policy.Requirements.Add(new PermissionAuthorizationRequirement("PERMISSION.MANAGE")));
+//});
 
 // Đăng ký PermissionAuthorizationHandler
 builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();

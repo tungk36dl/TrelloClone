@@ -26,18 +26,15 @@ namespace Trello.Presentation.MVC.Authorization
             AuthorizationHandlerContext context,
             PermissionAuthorizationRequirement requirement)
         {
-            // Lấy UserId từ Claims
             var userIdClaim = context.User.FindFirstValue(ClaimTypes.NameIdentifier);
             
             if (string.IsNullOrEmpty(userIdClaim) || 
                 !Guid.TryParse(userIdClaim, out var userId))
             {
-                // User chưa đăng nhập hoặc không có UserId trong claims
                 context.Fail();
                 return;
             }
 
-            // Query permissions từ database: UserRole -> RolePermission -> Permission
             var userPermissions = await _permissionQueryRepository
                 .GetPermissionsByUserIdAsync(userId, CancellationToken.None);
 

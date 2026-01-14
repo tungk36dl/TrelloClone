@@ -41,6 +41,7 @@ using Trello.Application.UseCases.Cards.Commands.MoveCard;
 using Trello.Application.UseCases.Cards.Queries.GetCardById;
 using Trello.Application.UseCases.Cards.Queries.GetAllCards;
 using Trello.Application.UseCases.Cards.Queries.GetDataCards;
+using Trello.Application.UseCases.Users.Commands.UpdateAccount;
 
 namespace Trello.Application
 {
@@ -58,7 +59,8 @@ namespace Trello.Application
             services.AddScoped<UpdateUserHandler>();
             services.AddScoped<DeleteUserHandler>();
             services.AddScoped<GetDataUserHandler>();
-            
+            services.AddScoped<UpdateAccountHandler>();
+
             // Role handlers
             services.AddScoped<GetAllRolesHandler>();
             services.AddScoped<GetDataRolesHandler>();

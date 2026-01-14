@@ -14,7 +14,7 @@ namespace Trello.Presentation.MVC.Authorization
     {
         public string Module { get; }
         public string Action { get; }
-        private string PermissionCode => $"{Module}.{Action}".ToUpper();
+        private string PermissionCode => $"{Module}.{Action}".ToUpper(); 
 
         public PermissionAttribute(string module, string action)
         {
@@ -32,6 +32,7 @@ namespace Trello.Presentation.MVC.Authorization
             }
 
             // Kiểm tra xem user đã đăng nhập chưa
+            // Nếu chưa đăng nhập, chuyển hướng đến trang Login
             if (!context.HttpContext.User.Identity?.IsAuthenticated ?? true)
             {
                 context.Result = new RedirectToActionResult(
