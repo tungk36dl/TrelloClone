@@ -7,7 +7,7 @@ namespace Trello.Application.UseCases.Boards.Commands.CreateBoard
         public Guid WorkspaceId { get; init; }
         public string Title { get; init; } = null!;
         public string? Description { get; init; }
-        public Guid CreatorId { get; init; }
+        public Guid CreatorId { get; set; }
         public BoardVisibility Visibility { get; init; } = BoardVisibility.Private;
     }
 }

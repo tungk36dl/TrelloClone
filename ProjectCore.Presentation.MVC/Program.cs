@@ -10,6 +10,7 @@ using Trello.Infrastructure.Security;
 using Trello.Presentation.MVC.Authentication.Claims;
 using Trello.Presentation.MVC.Authentication.SignIn;
 using Trello.Presentation.MVC.Authorization;
+using Trello.Presentation.MVC.Helpers.Options;
 using Trello.Presentation.MVC.Permissions;
 
 // Load .env file nếu có
@@ -20,12 +21,22 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.Configure<CookieAuthOption>(builder.Configuration.GetSection("CookieAuth"));
+
 builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
+        var cookieAuthConfig =
+    builder.Configuration
+           .GetSection("CookieAuth")
+           .Get<CookieAuthOption>();
+        if (cookieAuthConfig == null)
+        {
+            throw new InvalidOperationException("CookieAuth configuration section is missing.");
+        }
         options.LoginPath = "/Account/Login";
         options.AccessDeniedPath = "/Account/AccessDenied";
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(cookieAuthConfig.Expire);
         options.SlidingExpiration = true;
         options.Cookie.HttpOnly = true;
         options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()

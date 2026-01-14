@@ -6,6 +6,6 @@ namespace Trello.Application.UseCases.Cards.Commands.CreateCard
         public Guid ColumnId { get; init; }
         public string Title { get; init; } = null!;
         public string? Description { get; init; }
-        public Guid CreatorId { get; init; }
+        public Guid CreatorId { get; set; }
     }
 }

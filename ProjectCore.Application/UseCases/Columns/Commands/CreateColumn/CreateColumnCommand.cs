@@ -4,6 +4,6 @@ namespace Trello.Application.UseCases.Columns.Commands.CreateColumn
     {
         public Guid BoardId { get; init; }
         public string Title { get; init; } = null!;
-        public Guid CreatorId { get; init; }
+        public Guid CreatorId { get; set; }
     }
 }

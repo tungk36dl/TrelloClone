@@ -9,6 +9,6 @@ namespace Trello.Application.UseCases.Boards.Commands.UpdateBoard
         public string? Description { get; init; }
         public BoardVisibility Visibility { get; init; }
         public string? Background { get; init; }
-        public Guid UpdatedBy { get; init; }
+        public Guid UpdatedBy { get; set; }
     }
 }

@@ -8,6 +8,10 @@ using Trello.Application.Interfaces;
 using Trello.Domain.Interfaces.PermissionRepository;
 using Trello.Domain.Interfaces.UserRepository;
 using Trello.Domain.Interfaces.RoleRepository;
+using Trello.Domain.Interfaces.WorkspaceRepository;
+using Trello.Domain.Interfaces.BoardRepository;
+using Trello.Domain.Interfaces.ColumnRepository;
+using Trello.Domain.Interfaces.CardRepository;
 using Trello.Infrastructure.Configuration;
 using Trello.Infrastructure.Persistence;
 using Trello.Infrastructure.Repositories;
@@ -33,6 +37,12 @@ namespace Trello.Infrastructure
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IPermissionQueryRepository, PermissionQueryRepository>();
             services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
+
+            // Trello repositories
+            services.AddScoped<IWorkspaceRepository, WorkspaceRepository>();
+            services.AddScoped<IBoardRepository, BoardRepository>();
+            services.AddScoped<IColumRepository, ColumnRepository>();
+            services.AddScoped<ICardRepository, CardRepository>();
 
             // Đăng ký configuration từ appsettings/.env
             // Đọc từ environment variables (ưu tiên) hoặc appsettings

@@ -4,6 +4,6 @@ namespace Trello.Application.UseCases.Cards.Commands.MoveCard
     {
         public Guid CardId { get; init; }
         public Guid NewColumnId { get; init; }
-        public Guid UpdatedBy { get; init; }
+        public Guid UpdatedBy { get; set; }
     }
 }
