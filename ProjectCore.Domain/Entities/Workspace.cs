@@ -17,11 +17,12 @@ namespace Trello.Domain.Entities
         public IReadOnlyCollection<WorkspaceMember> Members => _members;
 
         protected Workspace() { }
-        public Workspace(Guid id, string title, Guid ownerId)
+        public Workspace(Guid id, string title, Guid ownerId, string? description = null)
+            : base(id, ownerId)
         {
-            Id = Guid.NewGuid();
             Title = title;
-            Slug = title.ToLower().Replace(" ", "-");
+            Slug = GenerateSlug(title);
+            Description = description;
             _members.Add(new WorkspaceMember(Id, ownerId, WorkspaceRole.Owner));
         }
 
@@ -46,8 +47,18 @@ namespace Trello.Domain.Entities
                 throw new WorkspaceException("Cannot remove the owner of the workspace.");
             }
             _members.Remove(member);
-
         }
+
+        public void UpdateDetails(string title, string? description, Guid userId)
+        {
+            Title = title;
+            Slug = GenerateSlug(title);
+            Description = description;
+            MarkUpdated(userId);
+        }
+
+        private static string GenerateSlug(string title)
+            => title.ToLower().Trim().Replace(" ", "-");
     }
 
 }

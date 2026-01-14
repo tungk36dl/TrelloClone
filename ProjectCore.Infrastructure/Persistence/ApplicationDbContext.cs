@@ -19,6 +19,16 @@ namespace Trello.Infrastructure.Persistence
 
         public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
 
+        // Trello
+        public DbSet<Board> Boards => Set<Board>();
+        public DbSet<Column> Columns => Set<Column>();
+        public DbSet<Card> Cards => Set<Card>();
+        public DbSet<Workspace> Workspaces => Set<Workspace>();
+        public DbSet<WorkspaceMember> WorkspaceMembers => Set<WorkspaceMember>();
+        public DbSet<BoardMember> BoardMembers => Set<BoardMember>();
+        public DbSet<CardMember> CardMembers => Set<CardMember>();
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(

@@ -35,11 +35,11 @@ namespace Trello.Domain.Entities
 
         // ================= Behavior =================
 
-        public Card AddCard(string title, Guid creatorId)
+        public Card AddCard(string title, Guid creatorId, string? description = null)
         {
             EnsureNotArchived();
 
-            var card = new Card(Guid.NewGuid(), BoardId, Id, title, creatorId);
+            var card = new Card(Guid.NewGuid(), BoardId, Id, title, creatorId, description);
 
             _cards.Add(card);
 

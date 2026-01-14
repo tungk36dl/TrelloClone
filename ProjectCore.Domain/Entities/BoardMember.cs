@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Trello.Domain.Entities
 {
-    public class BoardMember
+    public class BoardMember : DomainEntity<Guid>
     {
         public Guid BoardId { get; private set; }
         public Guid UserId { get; private set; }

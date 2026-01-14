@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Trello.Application.Dtos.Cards;
+﻿using Trello.Application.Dtos.Cards;
 using Trello.Domain.Entities;
 
 namespace Trello.Application.Mappings
@@ -19,6 +14,10 @@ namespace Trello.Application.Mappings
                 ColumnId = card.ColumnId,
                 Title = card.Title,
                 Description = card.Description,
+                CreatedDate = card.CreatedDate,
+                CreatedBy = card.CreatedBy,
+                UpdatedDate = card.UpdatedDate,
+                UpdatedBy = card.UpdatedBy,
                 Members = card.Members
             };
         }

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Trello.Application.Dtos.Columns;
+﻿using Trello.Application.Dtos.Columns;
 using Trello.Domain.Entities;
 
 namespace Trello.Application.Mappings
@@ -15,8 +10,11 @@ namespace Trello.Application.Mappings
             return new ColumnDto
             {
                 Id = column.Id,
-                Title = column.Title,
                 BoardId = column.BoardId,
+                Title = column.Title,
+                Description = column.Description,
+                IsArchived = column.IsArchived,
+                LastActivityAt = column.LastActivityAt,
                 Cards = column.Cards
             };
         }
