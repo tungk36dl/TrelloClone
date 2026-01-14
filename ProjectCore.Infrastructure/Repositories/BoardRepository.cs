@@ -15,15 +15,14 @@ namespace Trello.Infrastructure.Repositories
         }
 
         public async Task<Board?> GetByIdAsync(
-            Guid boardId,
-            CancellationToken cancellationToken = default)
+          Guid boardId,
+          CancellationToken cancellationToken = default)
         {
             return await _context.Boards
-                .Include(x => x.Members)
-                .Include(x => x.Columns)
-                    .ThenInclude(c => c.Cards)
-                .FirstOrDefaultAsync(x => x.Id == boardId, cancellationToken);
+                .Include(b => b.Members)
+                .FirstOrDefaultAsync(b => b.Id == boardId, cancellationToken);
         }
+
 
         public async Task AddAsync(
             Board board,
@@ -37,7 +36,6 @@ namespace Trello.Infrastructure.Repositories
         {
             return await _context.Boards
                 .Include(x => x.Members)
-                .Include(x => x.Columns)
                 .ToListAsync(cancellationToken);
         }
 
@@ -65,7 +63,6 @@ namespace Trello.Infrastructure.Repositories
         {
             IQueryable<Board> query = _context.Boards
                 .Include(x => x.Members)
-                .Include(x => x.Columns)
                 .Where(x => x.WorkspaceId == workspaceId)
                 .AsNoTracking();
 
@@ -89,7 +86,6 @@ namespace Trello.Infrastructure.Repositories
         {
             IQueryable<Board> query = _context.Boards
                 .Include(x => x.Members)
-                .Include(x => x.Columns)
                 .Where(x => x.Members.Any(m => m.UserId == userId))
                 .AsNoTracking();
 
@@ -113,7 +109,6 @@ namespace Trello.Infrastructure.Repositories
         {
             IQueryable<Board> query = _context.Boards
                 .Include(x => x.Members)
-                .Include(x => x.Columns)
                 .Where(x => x.Members.Any(m => m.UserId == userId && m.Role == Trello.Domain.Enums.BoardRole.Admin))
                 .AsNoTracking();
 
@@ -136,7 +131,6 @@ namespace Trello.Infrastructure.Repositories
         {
             IQueryable<Board> query = _context.Boards
                 .Include(x => x.Members)
-                .Include(x => x.Columns)
                 .Where(x => x.WorkspaceId == workspaceId)
                 .AsNoTracking();
 

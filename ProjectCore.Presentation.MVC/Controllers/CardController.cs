@@ -167,8 +167,13 @@ namespace Trello.Presentation.MVC.Controllers
                     new GetCardByIdQuery { CardId = id },
                     CancellationToken.None);
 
+                if (!CurrentUserId.HasValue)
+                {
+                    return RedirectToLogin();
+                }
+
                 await _deleteCardHandler.Handle(
-                    new DeleteCardCommand { CardId = id },
+                    new DeleteCardCommand { CardId = id, DeletedBy = CurrentUserId.Value },
                     CancellationToken.None);
 
                 return RedirectToAction(nameof(Index), new { boardId = card?.BoardId });

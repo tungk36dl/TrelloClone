@@ -7,7 +7,7 @@ using Trello.Domain.Entities;
 
 namespace Trello.Domain.Interfaces.ColumnRepository
 {
-    public interface IColumRepository
+    public interface IColumnRepository
     {
         Task<Column?> GetColumnByIdAsync(Guid columnId, CancellationToken cancellationToken = default);
         Task AddAsync(Column column, CancellationToken cancellationToken = default);
@@ -16,7 +16,7 @@ namespace Trello.Domain.Interfaces.ColumnRepository
         void Remove(Column column);
         Task<IEnumerable<Column>> GetColumnsByBoardIdAsync(Guid boardId, CancellationToken cancellationToken = default);
         Task<bool> ExistsAsync(Guid columnId, CancellationToken cancellationToken = default);
-        Task<(IEnumerable<Column> Data, int TotalCount)> GetDataByBoardIdAsync(Guid boardId, string? titleFilter, CancellationToken cancellationToken = default);
+        Task<(IEnumerable<Column> Data, int TotalCount)> GetDataByBoardIdAsync(Guid boardId, CancellationToken cancellationToken = default);
         Task<(IEnumerable<Column> Data, int TotalCount)> GetDataAsync(CancellationToken cancellationToken = default);
     }
 }

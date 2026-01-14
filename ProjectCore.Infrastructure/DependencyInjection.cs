@@ -41,7 +41,7 @@ namespace Trello.Infrastructure
             // Trello repositories
             services.AddScoped<IWorkspaceRepository, WorkspaceRepository>();
             services.AddScoped<IBoardRepository, BoardRepository>();
-            services.AddScoped<IColumRepository, ColumnRepository>();
+            services.AddScoped<IColumnRepository, ColumnRepository>();
             services.AddScoped<ICardRepository, CardRepository>();
 
             // Đăng ký configuration từ appsettings/.env

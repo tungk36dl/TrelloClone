@@ -80,7 +80,6 @@ namespace Trello.Infrastructure.Repositories
 
         public async Task<(IEnumerable<Card> Data, int TotalCount)> GetDataByBoardIdAsync(
             Guid boardId,
-            string? titleFilter,
             CancellationToken cancellationToken = default)
         {
             IQueryable<Card> query = _context.Cards
@@ -88,10 +87,6 @@ namespace Trello.Infrastructure.Repositories
                 .Where(x => x.BoardId == boardId)
                 .AsNoTracking();
 
-            if (!string.IsNullOrWhiteSpace(titleFilter))
-            {
-                query = query.Where(x => x.Title.Contains(titleFilter));
-            }
 
             var totalCount = await query.CountAsync(cancellationToken);
             var data = await query
@@ -103,7 +98,6 @@ namespace Trello.Infrastructure.Repositories
 
         public async Task<(IEnumerable<Card> Data, int TotalCount)> GetDataAsync(
             Guid boardId,
-            string? titleFilter,
             CancellationToken cancellationToken = default)
         {
             IQueryable<Card> query = _context.Cards
@@ -111,10 +105,6 @@ namespace Trello.Infrastructure.Repositories
                 .Where(x => x.BoardId == boardId)
                 .AsNoTracking();
 
-            if (!string.IsNullOrWhiteSpace(titleFilter))
-            {
-                query = query.Where(x => x.Title.Contains(titleFilter));
-            }
 
             var totalCount = await query.CountAsync(cancellationToken);
             var data = await query
@@ -123,5 +113,7 @@ namespace Trello.Infrastructure.Repositories
 
             return (data, totalCount);
         }
+
+
     }
 }

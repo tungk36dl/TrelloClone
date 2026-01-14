@@ -11,13 +11,13 @@ namespace Trello.Application.UseCases.Cards.Commands.CreateCard
     {
         private readonly ICardRepository _cardRepository;
         private readonly IBoardRepository _boardRepository;
-        private readonly IColumRepository _columnRepository;
+        private readonly IColumnRepository _columnRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public CreateCardHandler(
             ICardRepository cardRepository,
             IBoardRepository boardRepository,
-            IColumRepository columnRepository,
+            IColumnRepository columnRepository,
             IUnitOfWork unitOfWork)
         {
             _cardRepository = cardRepository;
@@ -46,7 +46,16 @@ namespace Trello.Application.UseCases.Cards.Commands.CreateCard
             if (column == null || column.BoardId != command.BoardId)
                 throw new InvalidOperationException($"Column with Id {command.ColumnId} not found or does not belong to board.");
 
-            var card = column.AddCard(command.Title, command.CreatorId, command.Description);
+            var cardId = Guid.NewGuid();
+            var card = new Card(
+                cardId,
+                command.BoardId,
+                command.ColumnId,
+                command.Title,
+                command.CreatorId,
+                command.Description);
+
+            column.AddCard(cardId, command.CreatorId);
 
             await _cardRepository.AddAsync(card, cancellationToken);
             _columnRepository.Update(column);

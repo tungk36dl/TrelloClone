@@ -6,9 +6,9 @@ namespace Trello.Application.UseCases.Columns.Queries.GetAllColumns
 {
     public sealed class GetAllColumnsHandler
     {
-        private readonly IColumRepository _columnRepository;
+        private readonly IColumnRepository _columnRepository;
 
-        public GetAllColumnsHandler(IColumRepository columnRepository)
+        public GetAllColumnsHandler(IColumnRepository columnRepository)
         {
             _columnRepository = columnRepository;
         }

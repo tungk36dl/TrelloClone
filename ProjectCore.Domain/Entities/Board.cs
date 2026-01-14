@@ -23,14 +23,10 @@ namespace Trello.Domain.Entities
 
         public bool IsArchived { get; private set; }
 
-        // LastActivityAt là cập nhật khi có hoạt động trên bảng (thêm cột, di chuyển cột, thêm thẻ, di chuyển thẻ, v.v.)
-        public DateTime LastActivityAt { get; private set; } 
+        public DateTime LastActivityAt { get; private set; }
 
         private readonly List<BoardMember> _members = new();
         public IReadOnlyCollection<BoardMember> Members => _members;
-
-        private readonly List<Column> _columns = new();
-        public IReadOnlyCollection<Column> Columns => _columns;
 
         protected Board() { }
 
@@ -53,26 +49,30 @@ namespace Trello.Domain.Entities
 
         // ================= Behavior =================
 
-        public Column AddColumn(string title, Guid userId)
+        public void AddColumn(Guid columnId, Guid actorId)
         {
             EnsureNotArchived();
 
-            var column = new Column(Guid.NewGuid(), Id, title);
-
-            _columns.Add(column);
-
             var order = GetColumnOrderIds();
-            order.Add(column.Id);
-            ColumnOrderIds = JsonSerializer.Serialize(order);
+            order.Add(columnId);
 
-            Touch(userId);
-            return column;
+            ColumnOrderIds = JsonSerializer.Serialize(order);
+            Touch(actorId);
         }
 
-        public void ReorderColumns(List<Guid> newOrder, Guid userId)
+        public void RemoveColumn(Guid columnId, Guid actorId)
+        {
+            var order = GetColumnOrderIds();
+            order.Remove(columnId);
+
+            ColumnOrderIds = JsonSerializer.Serialize(order);
+            Touch(actorId);
+        }
+
+        public void ReorderColumns(List<Guid> newOrder, Guid actorId)
         {
             ColumnOrderIds = JsonSerializer.Serialize(newOrder);
-            Touch(userId);
+            Touch(actorId);
         }
 
         public void UpdateDetails(
@@ -80,7 +80,7 @@ namespace Trello.Domain.Entities
             string? description,
             BoardVisibility visibility,
             string? background,
-            Guid userId)
+            Guid actorId)
         {
             Title = title;
             Slug = GenerateSlug(title);
@@ -88,53 +88,65 @@ namespace Trello.Domain.Entities
             Visibility = visibility;
             Background = background;
 
-            Touch(userId);
+            Touch(actorId);
         }
 
-        public void Archive(Guid userId)
+        public void Archive(Guid actorId)
         {
             IsArchived = true;
-            Touch(userId);
+            Touch(actorId);
         }
 
-        public void Restore(Guid userId)
+        public void Restore(Guid actorId)
         {
             IsArchived = false;
-            Touch(userId);
+            Touch(actorId);
         }
 
-        public void AddMember(Guid userId, BoardRole role)
+        public void AddMember(Guid targetUserId, BoardRole role, Guid actorId)
         {
-            if (_members.Any(x => x.UserId == userId))
+            EnsureAdmin(actorId);
+
+            if (_members.Any(x => x.UserId == targetUserId))
                 return;
 
-            _members.Add(new BoardMember(Id, userId, role));
-            Touch(userId);
+            _members.Add(new BoardMember(Id, targetUserId, role));
+            Touch(actorId);
         }
 
-        public void RemoveMember(Guid userId)
+        public void RemoveMember(Guid targetUserId, Guid actorId)
         {
-            var member = _members.FirstOrDefault(x => x.UserId == userId);
-            if (member == null) throw new NotFoundMemberException(Id, userId);
+            EnsureAdmin(actorId);
+
+            var member = _members.FirstOrDefault(x => x.UserId == targetUserId)
+                ?? throw new NotFoundMemberException(Id, targetUserId);
 
             if (member.Role == BoardRole.Admin)
                 throw new AdminCannotBeRemovedException();
 
             _members.Remove(member);
+            Touch(actorId);
         }
 
         // ================= Helper =================
 
-        private void Touch(Guid userId)
+        private void Touch(Guid actorId)
         {
             LastActivityAt = DateTime.UtcNow;
-            MarkUpdated(userId);
+            MarkUpdated(actorId);
         }
 
         private void EnsureNotArchived()
         {
             if (IsArchived)
                 throw new InvalidOperationException("Board is archived");
+        }
+
+        private void EnsureAdmin(Guid userId)
+        {
+            var member = _members.FirstOrDefault(x => x.UserId == userId);
+            if (member?.Role != BoardRole.Admin)
+                throw new UnauthorizedAccessException("Admin permission required");
         }
 
         private static string GenerateSlug(string title)

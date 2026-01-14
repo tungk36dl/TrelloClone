@@ -22,7 +22,6 @@ namespace Trello.Application.Mappings
                 CreatedBy = board.CreatedBy,
                 UpdatedDate = board.UpdatedDate,
                 UpdatedBy = board.UpdatedBy,
-                Columns = board.Columns,
                 Members = board.Members
             };
         }

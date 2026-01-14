@@ -1,4 +1,5 @@
-﻿using Trello.Domain.Entities;
+﻿using Trello.Application.Dtos.Cards;
+using Trello.Domain.Entities;
 
 namespace Trello.Application.Dtos.Columns
 {
@@ -9,7 +10,6 @@ namespace Trello.Application.Dtos.Columns
         public string Title { get; set; } = null!;
         public string? Description { get; set; }
         public bool IsArchived { get; set; }
-        public DateTime LastActivityAt { get; set; }
-        public IReadOnlyCollection<Card> Cards { get; set; } = null!;
+        public List<CardDto> Cards { get; set; } = null!;
     }
 }

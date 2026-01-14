@@ -6,9 +6,9 @@ namespace Trello.Application.UseCases.Columns.Queries.GetDataColumns
 {
     public sealed class GetDataColumnsHandler
     {
-        private readonly IColumRepository _columnRepository;
+        private readonly IColumnRepository _columnRepository;
 
-        public GetDataColumnsHandler(IColumRepository columnRepository)
+        public GetDataColumnsHandler(IColumnRepository columnRepository)
         {
             _columnRepository = columnRepository;
         }
@@ -19,7 +19,6 @@ namespace Trello.Application.UseCases.Columns.Queries.GetDataColumns
         {
             var result = await _columnRepository.GetDataByBoardIdAsync(
                 query.BoardId,
-                query.TitleFilter,
                 cancellationToken);
 
             var data = result.Data.Select(ColumnMapper.ToDto);

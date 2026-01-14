@@ -16,7 +16,7 @@ namespace Trello.Domain.Interfaces.CardRepository
         void Update(Card card);
         void Remove(Card card);
         Task<(IEnumerable<Card> Data, int TotalCount)> GetDataByMemberAsync(Guid userId, string? titleFilter, CancellationToken cancellationToken = default);
-        Task<(IEnumerable<Card> Data, int TotalCount)> GetDataByBoardIdAsync(Guid boardId, string? titleFilter, CancellationToken cancellationToken = default);
-        Task<(IEnumerable<Card> Data, int TotalCount)> GetDataAsync(Guid boardId, string? titleFilter, CancellationToken cancellationToken = default);
+        Task<(IEnumerable<Card> Data, int TotalCount)> GetDataByBoardIdAsync(Guid boardId, CancellationToken cancellationToken = default);
+        Task<(IEnumerable<Card> Data, int TotalCount)> GetDataAsync(Guid boardId,  CancellationToken cancellationToken = default);
     }
 }

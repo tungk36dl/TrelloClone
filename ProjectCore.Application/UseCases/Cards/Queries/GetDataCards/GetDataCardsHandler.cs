@@ -19,7 +19,6 @@ namespace Trello.Application.UseCases.Cards.Queries.GetDataCards
         {
             var result = await _cardRepository.GetDataAsync(
                 query.BoardId,
-                query.TitleFilter,
                 cancellationToken);
 
             var data = result.Data.Select(CardMapper.ToDto);

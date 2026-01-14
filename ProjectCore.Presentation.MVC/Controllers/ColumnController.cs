@@ -154,8 +154,13 @@ namespace Trello.Presentation.MVC.Controllers
                     new GetColumnByIdQuery { ColumnId = id },
                     CancellationToken.None);
 
+                if (!CurrentUserId.HasValue)
+                {
+                    return RedirectToLogin();
+                }
+
                 await _deleteColumnHandler.Handle(
-                    new DeleteColumnCommand { ColumnId = id },
+                    new DeleteColumnCommand { ColumnId = id, DeletedBy = CurrentUserId.Value },
                     CancellationToken.None);
 
                 return RedirectToAction(nameof(Index), new { boardId = column?.BoardId });

@@ -14,8 +14,6 @@ namespace Trello.Application.Mappings
                 Title = column.Title,
                 Description = column.Description,
                 IsArchived = column.IsArchived,
-                LastActivityAt = column.LastActivityAt,
-                Cards = column.Cards
             };
         }
     }

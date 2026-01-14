@@ -1,4 +1,5 @@
-﻿using Trello.Domain.Entities;
+﻿using Trello.Application.Dtos.Columns;
+using Trello.Domain.Entities;
 using Trello.Domain.Enums;
 
 namespace Trello.Application.Dtos.Boards
@@ -18,7 +19,7 @@ namespace Trello.Application.Dtos.Boards
         public Guid CreatedBy { get; set; }
         public DateTime? UpdatedDate { get; set; }
         public Guid? UpdatedBy { get; set; }
-        public IReadOnlyCollection<Column> Columns { get; set; } = null!;
+        public List<ColumnDto> Columns { get; set; } = null!;
         public IReadOnlyCollection<BoardMember> Members { get; set; } = null!;
     }
 }

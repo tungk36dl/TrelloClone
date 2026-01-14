@@ -7,12 +7,12 @@ namespace Trello.Application.UseCases.Cards.Commands.MoveCard
     public sealed class MoveCardHandler
     {
         private readonly ICardRepository _cardRepository;
-        private readonly IColumRepository _columnRepository;
+        private readonly IColumnRepository _columnRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public MoveCardHandler(
             ICardRepository cardRepository,
-            IColumRepository columnRepository,
+            IColumnRepository columnRepository,
             IUnitOfWork unitOfWork)
         {
             _cardRepository = cardRepository;
@@ -39,6 +39,22 @@ namespace Trello.Application.UseCases.Cards.Commands.MoveCard
             if (newColumn == null || newColumn.BoardId != card.BoardId)
                 throw new InvalidOperationException($"Column with Id {command.NewColumnId} not found or does not belong to the same board.");
 
+            // Get old column to remove card from its order
+            var oldColumn = await _columnRepository.GetColumnByIdAsync(
+                card.ColumnId,
+                cancellationToken);
+
+            if (oldColumn != null)
+            {
+                oldColumn.RemoveCard(card.Id, command.UpdatedBy);
+                _columnRepository.Update(oldColumn);
+            }
+
+            // Add card to new column's order
+            newColumn.AddCard(card.Id, command.UpdatedBy);
+            _columnRepository.Update(newColumn);
+
+            // Move card to new column
             card.MoveToColumn(command.NewColumnId, command.UpdatedBy);
 
             _cardRepository.Update(card);

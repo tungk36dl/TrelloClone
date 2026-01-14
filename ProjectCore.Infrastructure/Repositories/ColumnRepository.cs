@@ -5,7 +5,7 @@ using Trello.Infrastructure.Persistence;
 
 namespace Trello.Infrastructure.Repositories
 {
-    public sealed class ColumnRepository : IColumRepository
+    public sealed class ColumnRepository : IColumnRepository
     {
         private readonly ApplicationDbContext _context;
 
@@ -19,7 +19,6 @@ namespace Trello.Infrastructure.Repositories
             CancellationToken cancellationToken = default)
         {
             return await _context.Columns
-                .Include(x => x.Cards)
                 .FirstOrDefaultAsync(x => x.Id == columnId, cancellationToken);
         }
 
@@ -34,7 +33,6 @@ namespace Trello.Infrastructure.Repositories
             CancellationToken cancellationToken = default)
         {
             return await _context.Columns
-                .Include(x => x.Cards)
                 .ToListAsync(cancellationToken);
         }
 
@@ -53,9 +51,8 @@ namespace Trello.Infrastructure.Repositories
             CancellationToken cancellationToken = default)
         {
             return await _context.Columns
-                .Include(x => x.Cards)
                 .Where(x => x.BoardId == boardId)
-                .OrderBy(x => x.LastActivityAt)
+                .OrderBy(x => x.UpdatedDate)
                 .ToListAsync(cancellationToken);
         }
 
@@ -68,22 +65,15 @@ namespace Trello.Infrastructure.Repositories
 
         public async Task<(IEnumerable<Column> Data, int TotalCount)> GetDataByBoardIdAsync(
             Guid boardId,
-            string? titleFilter,
             CancellationToken cancellationToken = default)
         {
             IQueryable<Column> query = _context.Columns
-                .Include(x => x.Cards)
                 .Where(x => x.BoardId == boardId)
                 .AsNoTracking();
 
-            if (!string.IsNullOrWhiteSpace(titleFilter))
-            {
-                query = query.Where(x => x.Title.Contains(titleFilter));
-            }
-
             var totalCount = await query.CountAsync(cancellationToken);
             var data = await query
-                .OrderBy(x => x.LastActivityAt)
+                .OrderBy(x => x.UpdatedDate)
                 .ToListAsync(cancellationToken);
 
             return (data, totalCount);
@@ -93,12 +83,11 @@ namespace Trello.Infrastructure.Repositories
             CancellationToken cancellationToken = default)
         {
             IQueryable<Column> query = _context.Columns
-                .Include(x => x.Cards)
                 .AsNoTracking();
 
             var totalCount = await query.CountAsync(cancellationToken);
             var data = await query
-                .OrderByDescending(x => x.LastActivityAt)
+                .OrderByDescending(x => x.UpdatedDate)
                 .ToListAsync(cancellationToken);
 
             return (data, totalCount);

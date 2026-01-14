@@ -30,6 +30,8 @@ namespace Trello.Application.UseCases.Cards.Commands.UpdateCard
             card.UpdateDetails(
                 command.Title,
                 command.Description,
+                command.DueDate,
+                command.Cover,
                 command.UpdatedBy);
 
             _cardRepository.Update(card);

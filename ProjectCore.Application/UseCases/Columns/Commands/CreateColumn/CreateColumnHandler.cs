@@ -1,4 +1,5 @@
 using Trello.Application.Interfaces;
+using Trello.Domain.Entities;
 using Trello.Domain.Exceptions;
 using Trello.Domain.Interfaces.BoardRepository;
 using Trello.Domain.Interfaces.ColumnRepository;
@@ -8,12 +9,12 @@ namespace Trello.Application.UseCases.Columns.Commands.CreateColumn
     public sealed class CreateColumnHandler
     {
         private readonly IBoardRepository _boardRepository;
-        private readonly IColumRepository _columnRepository;
+        private readonly IColumnRepository _columnRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public CreateColumnHandler(
             IBoardRepository boardRepository,
-            IColumRepository columnRepository,
+            IColumnRepository columnRepository,
             IUnitOfWork unitOfWork)
         {
             _boardRepository = boardRepository;
@@ -31,8 +32,9 @@ namespace Trello.Application.UseCases.Columns.Commands.CreateColumn
 
             if (board == null)
                 throw new BoardNotFoundException(command.BoardId);
+            var column = new Column(Guid.NewGuid(),command.BoardId, command.Title, command.CreatorId);
 
-            var column = board.AddColumn(command.Title, command.CreatorId);
+            board.AddColumn(column.Id, command.CreatorId);
 
             await _columnRepository.AddAsync(column, cancellationToken);
             _boardRepository.Update(board);

@@ -2,9 +2,8 @@
 
 namespace Trello.Domain.Entities
 {
-    public class Column
+    public class Column : DomainEntity<Guid>
     {
-        public Guid Id { get; private set; }
         public Guid BoardId { get; private set; }
 
         public string Title { get; private set; }
@@ -15,64 +14,70 @@ namespace Trello.Domain.Entities
         /// </summary>
         public string CardOrderIds { get; private set; } = "[]";
 
-        // Có thể lưu trữ cột 
         public bool IsArchived { get; private set; }
-
-        public DateTime LastActivityAt { get; private set; }
-
-        private readonly List<Card> _cards = new();
-        public IReadOnlyCollection<Card> Cards => _cards;
 
         protected Column() { }
 
-        public Column(Guid id, Guid boardId, string title)
+        public Column(Guid id, Guid boardId, string title, Guid createdBy)
+            : base(id, createdBy)
         {
-            Id = id;
             BoardId = boardId;
             Title = title;
-            LastActivityAt = DateTime.UtcNow;
         }
 
         // ================= Behavior =================
 
-        public Card AddCard(string title, Guid creatorId, string? description = null)
+        public void AddCard(Guid cardId, Guid updatedBy)
         {
             EnsureNotArchived();
 
-            var card = new Card(Guid.NewGuid(), BoardId, Id, title, creatorId, description);
-
-            _cards.Add(card);
-
             var order = GetCardOrderIds();
-            order.Add(card.Id);
-            CardOrderIds = JsonSerializer.Serialize(order);
+            order.Add(cardId);
 
-            Touch();
-            return card;
+            CardOrderIds = JsonSerializer.Serialize(order);
+            MarkUpdated(updatedBy);
         }
 
-        public void ReorderCards(List<Guid> newOrder)
+        public void AddCard(string title, Guid cardId, Guid updatedBy)
+        {
+            EnsureNotArchived();
+            var order = GetCardOrderIds();
+            order.Add(cardId);
+            CardOrderIds = JsonSerializer.Serialize(order);
+            MarkUpdated(updatedBy);
+        }
+
+        public void RemoveCard(Guid cardId, Guid updatedBy)
+        {
+            var order = GetCardOrderIds();
+            order.Remove(cardId);
+
+            CardOrderIds = JsonSerializer.Serialize(order);
+            MarkUpdated(updatedBy);
+        }
+
+        public void ReorderCards(List<Guid> newOrder, Guid updatedBy)
         {
             CardOrderIds = JsonSerializer.Serialize(newOrder);
-            Touch();
+            MarkUpdated(updatedBy);
         }
 
-        public void Archive()
-        {
-            IsArchived = true;
-            Touch();
-        }
-
-        public void Restore()
-        {
-            IsArchived = false;
-            Touch();
-        }
-
-        public void UpdateTitle(string title)
+        public void Rename(string title, Guid updatedBy)
         {
             Title = title;
-            Touch();
+            MarkUpdated(updatedBy);
+        }
+
+        public void Archive(Guid updatedBy)
+        {
+            IsArchived = true;
+            MarkUpdated(updatedBy);
+        }
+
+        public void Restore(Guid updatedBy)
+        {
+            IsArchived = false;
+            MarkUpdated(updatedBy);
         }
 
         // ================= Helper =================
@@ -83,15 +88,15 @@ namespace Trello.Domain.Entities
                    ?? new List<Guid>();
         }
 
-        private void Touch()
-        {
-            LastActivityAt = DateTime.UtcNow;
-        }
-
         private void EnsureNotArchived()
         {
             if (IsArchived)
                 throw new InvalidOperationException("Column is archived");
+        }
+
+        public void UpdateTitle(string title)
+        {
+            throw new NotImplementedException();
         }
     }
 }

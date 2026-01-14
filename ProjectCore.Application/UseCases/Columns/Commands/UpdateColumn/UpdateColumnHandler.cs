@@ -5,11 +5,11 @@ namespace Trello.Application.UseCases.Columns.Commands.UpdateColumn
 {
     public sealed class UpdateColumnHandler
     {
-        private readonly IColumRepository _columnRepository;
+        private readonly IColumnRepository _columnRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public UpdateColumnHandler(
-            IColumRepository columnRepository,
+            IColumnRepository columnRepository,
             IUnitOfWork unitOfWork)
         {
             _columnRepository = columnRepository;
@@ -27,7 +27,7 @@ namespace Trello.Application.UseCases.Columns.Commands.UpdateColumn
             if (column == null)
                 throw new InvalidOperationException($"Column with Id {command.ColumnId} not found.");
 
-            column.UpdateTitle(command.Title);
+            column.Rename(command.Title, command.UpdatedBy);
 
             _columnRepository.Update(column);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
