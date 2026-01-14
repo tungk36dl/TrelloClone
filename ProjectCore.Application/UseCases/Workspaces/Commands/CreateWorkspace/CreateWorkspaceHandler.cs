@@ -24,6 +24,7 @@ namespace Trello.Application.UseCases.Workspaces.Commands.CreateWorkspace
             var workspace = new Workspace(
                 Guid.NewGuid(),
                 command.Title,
+                false,
                 command.OwnerId,
                 command.Description);
 

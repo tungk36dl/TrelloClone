@@ -21,6 +21,11 @@ namespace Trello.Domain.Entities
             UserId = userId;
             Role = role;
         }
+
+        public void ChangeRole(BoardRole role)
+        {
+            Role = role;
+        }
     }
 
 }

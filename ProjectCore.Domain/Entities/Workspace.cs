@@ -13,6 +13,8 @@ namespace Trello.Domain.Entities
         public string Title { get; private set; }
         public string Slug { get; private set; }
         public string? Description { get; private set; }
+        public bool IsPersonal { get; private set; }
+
         private readonly List<WorkspaceMember> _members = new();
         public IReadOnlyCollection<WorkspaceMember> Members => _members;
 
@@ -23,6 +25,16 @@ namespace Trello.Domain.Entities
             Title = title;
             Slug = GenerateSlug(title);
             Description = description;
+            _members.Add(new WorkspaceMember(Id, ownerId, WorkspaceRole.Owner));
+        }
+
+        public Workspace(Guid id, string title, bool isPersonal, Guid ownerId, string? description = null)
+            : base(id, ownerId)
+        {
+            Title = title;
+            Slug = GenerateSlug(title);
+            Description = description;
+            IsPersonal = isPersonal;
             _members.Add(new WorkspaceMember(Id, ownerId, WorkspaceRole.Owner));
         }
 

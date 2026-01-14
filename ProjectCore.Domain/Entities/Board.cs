@@ -1,5 +1,6 @@
-﻿using Trello.Domain.Enums;
-using System.Text.Json;
+﻿using System.Text.Json;
+using Trello.Domain.Enums;
+using Trello.Domain.Exceptions;
 
 namespace Trello.Domain.Entities
 {
@@ -22,7 +23,8 @@ namespace Trello.Domain.Entities
 
         public bool IsArchived { get; private set; }
 
-        public DateTime LastActivityAt { get; private set; }
+        // LastActivityAt là cập nhật khi có hoạt động trên bảng (thêm cột, di chuyển cột, thêm thẻ, di chuyển thẻ, v.v.)
+        public DateTime LastActivityAt { get; private set; } 
 
         private readonly List<BoardMember> _members = new();
         public IReadOnlyCollection<BoardMember> Members => _members;
@@ -108,6 +110,17 @@ namespace Trello.Domain.Entities
 
             _members.Add(new BoardMember(Id, userId, role));
             Touch(userId);
+        }
+
+        public void RemoveMember(Guid userId)
+        {
+            var member = _members.FirstOrDefault(x => x.UserId == userId);
+            if (member == null) throw new NotFoundMemberException(Id, userId);
+
+            if (member.Role == BoardRole.Admin)
+                throw new AdminCannotBeRemovedException();
+
+            _members.Remove(member);
         }
 
         // ================= Helper =================
