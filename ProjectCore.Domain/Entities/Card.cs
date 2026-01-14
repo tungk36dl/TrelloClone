@@ -28,6 +28,7 @@ namespace Trello.Domain.Entities
 
         public void AssignMember(Guid userId)
         {
+            // Member đã 
             if (_members.Any(x => x.UserId == userId))
                 return;
 
